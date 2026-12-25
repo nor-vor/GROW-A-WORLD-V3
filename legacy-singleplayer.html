@@ -1,0 +1,921 @@
+<!doctype html>
+<!-- GROW A WORLD — game tycoon perusahaan di kota pixel. Satu file: buka langsung di browser. Progres tersimpan otomatis. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow a World — Bangun Perusahaanmu di Kota Pixel</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#3b2a20;--parch:#f2e3c6;--ink:#3a2a1f;--edge:#4a3426;--green:#58b368;--orange:#f08a3c;--red:#d9534f;--gold:#f4c430;--dia:#4cc9f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wood) repeating-linear-gradient(90deg,#00000012 0 2px,transparent 2px 40px);color:var(--ink);font:600 15px/1.45 Nunito,system-ui,sans-serif;min-height:100vh}
+.px{font-family:"Press Start 2P",monospace;line-height:1.6}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 2vw;background:#2a1d15;border-bottom:4px solid #000}
+.logo{font-size:.8rem;color:var(--gold);text-shadow:2px 2px 0 #000}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.res div{background:var(--parch);border:3px solid var(--edge);border-radius:6px;padding:4px 10px;font:400 .62rem "Press Start 2P",monospace;color:var(--ink);box-shadow:0 3px 0 #000}
+.hb{background:#00000040;color:#f2e3c6;border:3px solid #000;border-radius:6px;padding:6px 10px;font-weight:800}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:16px;padding:16px 2vw;max-width:1500px;margin:0 auto}
+.card{background:var(--parch);border:4px solid var(--edge);border-radius:10px;box-shadow:0 5px 0 #000}
+#cv{display:block;width:100%;border-radius:6px;cursor:pointer;aspect-ratio:4/3;background:#5fa85f}
+.cvw{padding:8px}
+.tick{margin-top:8px;padding:8px 12px;background:#2a1d15;color:var(--gold);border-radius:6px;font:400 .62rem/1.7 "Press Start 2P",monospace;min-height:3.2em}
+.tabs{display:flex;border-bottom:4px solid var(--edge)}
+.tabs button{flex:1;border:0;background:#d9c49b;padding:11px 2px;font:400 .5rem "Press Start 2P",monospace;color:var(--ink);border-right:3px solid var(--edge)}
+.tabs button:last-child{border:0}
+.tabs button.on{background:var(--parch);color:#b5651d}
+#pn{padding:14px;min-height:420px}
+h3{margin:0 0 8px;font:400 .72rem "Press Start 2P",monospace}
+.b{display:inline-block;border:3px solid var(--edge);border-bottom-width:5px;border-radius:8px;background:var(--green);color:#fff;padding:7px 12px;font-weight:800;margin:3px 3px 3px 0;text-shadow:1px 1px 0 #0006}
+.b.o{background:var(--orange)}.b.g{background:var(--gold);color:var(--ink);text-shadow:none}.b.d{background:var(--dia);color:var(--ink);text-shadow:none}
+.b:disabled{filter:grayscale(1) opacity(.55);cursor:not-allowed}
+.b:active:not(:disabled){transform:translateY(2px);border-bottom-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:3px solid var(--edge);border-radius:8px;background:#fff8e6;padding:5px 9px;font-weight:800}
+.chip.on{background:var(--gold)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.bar{height:14px;background:#d9c49b;border:3px solid var(--edge);border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--green)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:2px dotted #b99b6b}
+.up{color:#2e8b3e}.dn{color:var(--red)}
+.mr{display:grid;grid-template-columns:14px 1fr auto 82px;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dotted #b99b6b}
+.mr i{width:14px;height:14px;border:2px solid var(--edge)}
+.note{font-size:.85rem;color:#6a5440}
+.ex{display:flex;gap:10px;align-items:center;justify-content:space-between;border:3px solid var(--edge);border-radius:8px;padding:10px;margin-bottom:10px;background:#fff8e6}
+@media(max-width:900px){main{grid-template-columns:1fr}.res{margin-left:0}}
+.ov{position:fixed;inset:0;background:rgba(20,12,8,.9);display:grid;place-items:center;z-index:50;padding:16px}
+.ov[hidden]{display:none}
+.ab{width:min(390px,100%);padding:22px;text-align:center}
+.ab h1{font-size:.95rem;color:#b5651d;margin:0 0 10px}
+.ab label{display:block;text-align:left;font-weight:800;margin:10px 0 0}
+input,textarea{width:100%;padding:9px 10px;border:3px solid var(--edge);border-radius:8px;font:inherit;background:#fff8e6;color:var(--ink)}
+textarea{font:600 .72rem monospace;resize:vertical;margin-top:4px}
+.t2{display:flex;gap:6px;margin:10px 0}.t2 button{flex:1;border:3px solid var(--edge);border-radius:8px;background:#d9c49b;padding:8px;font-weight:800}.t2 button.on{background:var(--gold)}
+.err{color:var(--red);min-height:1.3em;font-weight:800;margin:6px 0}
+.xrow{flex-wrap:wrap;display:flex;gap:8px;align-items:center;margin:8px 0}.xrow select{flex:1;padding:8px;border:3px solid var(--edge);border-radius:8px;font:inherit;background:#fff8e6;color:var(--ink)}
+
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+main{display:block;position:relative;flex:1;min-height:0;max-width:none;width:100%;padding:0;margin:0}
+main section,.cvw{height:100%}.cvw{padding:0;border:0;border-radius:0}
+#cv{width:100%;height:100%;aspect-ratio:auto;border-radius:0;touch-action:none;cursor:grab}
+.tick{position:absolute;left:10px;right:10px;bottom:66px;pointer-events:none}
+aside{position:absolute;top:8px;bottom:8px;right:8px;width:min(400px,calc(100% - 16px));overflow:auto;z-index:5}
+aside:not(.open){display:none}
+#dock{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:6;white-space:nowrap;max-width:100%;overflow-x:auto}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 0 25%}aside{bottom:62px}@media(max-width:800px){aside{top:45%}}
+#al{max-height:calc(100% - 80px);overflow:auto;position:absolute;top:8px;left:8px;max-width:min(360px,70%);z-index:4;padding:8px 10px}
+header{padding:6px 10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--edge)}.tabs button{border:0!important;min-width:0;height:40px;padding:0;text-align:center}
+#neg{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;background:#2a1d15;white-space:nowrap}
+.tabs{grid-template-columns:repeat(3,1fr)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo px">GROW A WORLD</div>
+  <div class="res"><div id="r1">💵 0</div><div id="r2">🪙 0</div><div id="r3">💎 0</div></div>
+  <span class="hb" id="who"></span><button class="hb" id="lo">Keluar</button><button class="hb" id="sellAll">Jual semua stok</button><button class="hb" id="rst">Reset</button>
+</header>
+<main>
+  <section><div class="card cvw"><canvas id="cv" width="1280" height="960" aria-label="Peta kota. Klik petak untuk memilih."></canvas><div class="tick" id="tk" role="status"></div></div></section>
+  <aside class="card"><div class="tabs" id="tabs"></div><div id="pn"></div></aside>
+</main>
+<div id="auth" class="ov" hidden><form class="card ab" id="af"><h1 class="px">GROW A WORLD</h1><p>Masuk atau buat akun untuk menyimpan progres kotamu.</p>
+<div class="t2"><button type="button" data-m="login" class="on">Masuk</button><button type="button" data-m="reg">Daftar</button></div>
+<label>Nama pengguna<input id="au" autocomplete="username" maxlength="16"></label><label>Kata sandi<input id="ap" type="password" autocomplete="current-password"></label>
+<p class="err" id="ae" role="alert"></p><button class="b" id="as">Masuk</button><p class="note">Akun dan progres tersimpan di browser ini. Pindah perangkat? Pakai Kode Simpan di tab AKUN.</p></form></div>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'M' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'jt' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'rb' : Math.floor(n).toLocaleString('id-ID');
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+// ===== DATA =====
+const PR = [['gandum','Gandum',1,12,4,'#e9c46a'],['kayu','Kayu',1,18,5,'#8d6e4a'],['batu','Batu',1,15,5,'#9aa5b1'],
+  ['besi','Besi',2,60,8,'#6c7a89'],['kain','Kain',2,75,9,'#e76f9a'],['kopi','Kopi',2,90,10,'#7b4a2d'],
+  ['elek','Elektronik',3,300,15,'#4cc9f0'],['mobil','Mobil',3,600,22,'#e63946'],['chip','Chip',3,900,28,'#9b5de5'],
+  ['ram','RAM',2,110,9,'#2a9d8f'],['rom','ROM',2,95,8,'#457b9d'],['batre','Baterai',2,85,8,'#8ac926'],['layar','Layar HP',2,130,11,'#90e0ef'],
+  ['cpu','Prosesor',3,750,24,'#adb5bd'],['gpu','Kartu Grafis',3,1100,30,'#52b788'],['hp','Smartphone',3,650,22,'#343a40'],['laptop','Laptop',3,950,28,'#6c757d'],
+  ['uran','Uranium',3,2200,45,'#b5e655'],['ak47','Senjata AK-47',3,1400,35,'#5c4033']].map(a => ({ id: a[0], n: a[1], t: a[2], b: a[3], s: a[4], c: a[5] }));
+const PM = Object.fromEntries(PR.map(p => [p.id, p])), NEED = { 1: 1, 2: 3, 3: 5 };
+const EVENTS = [
+  ['🌾 Panen raya! Harga Gandum dan Kopi anjlok.', ['gandum', 'kopi'], -.3], ['☀️ Kekeringan melanda. Gandum dan Kopi langka dan mahal!', ['gandum', 'kopi'], .35],
+  ['🏗️ Proyek konstruksi besar. Kayu, Batu, dan Besi diburu!', ['kayu', 'batu', 'besi'], .3], ['👗 Tren fashion baru. Permintaan Kain melonjak!', ['kain'], .4],
+  ['💻 Krisis chip global! Chip dan Elektronik melambung.', ['chip', 'elek'], .45], ['🚗 Subsidi kendaraan dari pemerintah. Mobil laris.', ['mobil'], .3],
+  ['📉 Resesi ekonomi. Semua harga turun.', 'all', -.22], ['📈 Ekonomi booming! Semua harga naik.', 'all', .18], ['💾 Server AI bermunculan! RAM, ROM, dan Kartu Grafis diburu.', ['ram', 'rom', 'gpu', 'cpu'], .4], ['☢️ Kota butuh listrik. Uranium melonjak!', ['uran'], .35], ['🕊️ Perjanjian damai. Permintaan senjata anjlok.', ['ak47'], -.3],
+  ['🏭 Pabrik pesaing kelebihan stok. Harga Elektronik dan Mobil turun.', ['elek', 'mobil'], -.28]];
+const EXC = [['turbin', '⚙️ Turbin Emas', '+25% kecepatan produksi semua perusahaan', 5], ['vip', '🤝 Kontrak VIP', '+15% harga jual semua barang', 8],
+  ['gudang', '📦 Gudang Raksasa', '+100% kapasitas simpan stok', 4], ['diskon', '🏷️ Kartu Diskon Tanah', '-30% harga tanah (gold)', 6]];
+const COLS = 5, ROWS = 4;
+let S, sel = -1, tab = 'plot', msg = '';
+
+function fresh() {
+  S = { money: 3000, gold: 0, dia: 0, pl: Array.from({ length: 20 }, (_, i) => ({ o: i === 7 || i === 8, co: null })), m: {}, sh: {}, sat: {}, h: {}, gm: 1, gh: [], items: {}, ev: 6, news: ['Selamat datang! Klik petak tanahmu lalu bangun perusahaan pertama.'], last: Date.now() };
+  PR.forEach(p => { S.m[p.id] = 1; S.sh[p.id] = 0; S.sat[p.id] = 0; S.h[p.id] = [p.b]; }); S.gh = [400]; mig();
+}
+S = null;
+
+// ===== EKONOMI =====
+const cap = co => Math.floor((30 + 20 * co.lvl) * (S.items.gudang ? 2 : 1));
+const price = p => window.SRV ? Math.max(1, Math.round(p.b * (SRV[p.id] || 1) * (S.items.vip ? 1.15 : 1))) : Math.max(1, Math.round(p.b * S.m[p.id] * (1 + S.sh[p.id]) * (1 - S.sat[p.id]) * (S.items.vip ? 1.15 : 1) * (S.inf || 1) * (1 + .4 * flow(p.id))));
+const flow = id => { const f = S.fl[id]; return (f.b - f.s) / (f.b + f.s); };
+const gRate = () => Math.round(400 * S.gm * (1 + .15 * flow('gold')));
+const dRate = () => Math.max(10, Math.round(25 * S.dm * (1 + .15 * flow('dia'))));
+const flowLbl = id => { const f = flow(id); return f > .12 ? 'permintaan tinggi' : f < -.12 ? 'pasokan melimpah' : 'seimbang'; };
+const CUR = { money: { n: 'Uang', ic: '💵' }, gold: { n: 'Gold', ic: '🪙' }, dia: { n: 'Diamond', ic: '💎' } };
+const val = c => c === 'money' ? 1 : c === 'gold' ? gRate() : gRate() * dRate();
+const quote = (a, b, n) => Math.floor(n * val(a) / val(b) * .98);
+let XF = 'money', XT = 'gold', XA = '', bankMsg = '';
+function mig() { PR.forEach(p => { if (S.m[p.id] === undefined) { S.m[p.id] = 1; S.sh[p.id] = 0; S.sat[p.id] = 0; S.h[p.id] = [p.b]; } }); S.fl = S.fl || {}; [...PR.map(p => p.id), 'gold', 'dia'].forEach(id => { if (!S.fl[id]) S.fl[id] = { s: 100, b: 100 }; }); if (S.dm === undefined) S.dm = 1; if (!S.dgh) S.dgh = [25]; }
+function flowTick() {
+  mig(); [...PR.map(p => p.id), 'gold', 'dia'].forEach(id => { const f = S.fl[id], h = S.h[id] || (id === 'gold' ? S.gh : S.dgh), mom = h && h.length > 1 ? h[h.length - 1] / h[h.length - 2] - 1 : 0;
+    f.s = Math.min(260, Math.max(20, f.s + (100 - f.s) * .08 + rnd(-12, 12) - mom * 60)); f.b = Math.min(260, Math.max(20, f.b + (100 - f.b) * .08 + rnd(-12, 12) + mom * 60)); });
+  S.dm = Math.min(1.5, Math.max(.7, S.dm + (1 - S.dm) * .03 + rnd(-.04, .04))); S.dgh.push(dRate()); if (S.dgh.length > 30) S.dgh.shift();
+}
+function bankLive() {
+  const top = $('#bk-top'); if (!top) return; const g = gRate(), d = dRate();
+  top.innerHTML = `<div class="kv"><span>1 🪙 Gold</span><b>${fmt(g)} 💵 ${chg(S.gh)}</b></div>${spark(S.gh, 270, 26)}<div class="kv"><span>1 💎 Diamond</span><b>${d} 🪙 <span class="note">(${fmt(d * g)} 💵)</span> ${chg(S.dgh)}</b></div>${spark(S.dgh, 270, 26)}<div class="kv"><span>Minat pasar</span><b class="note">🪙 ${flowLbl('gold')} · 💎 ${flowLbl('dia')}</b></div>`;
+  const a = Math.floor(+XA) || 0; $('#xh').textContent = fmt(S[XF]) + ' ' + CUR[XF].ic;
+  $('#xp').textContent = XF === XT ? 'Pilih dua mata uang berbeda' : a > 0 ? (a > S[XF] ? 'Saldo tidak cukup' : fmt(quote(XF, XT, a)) + ' ' + CUR[XT].ic) : '-';
+}
+const landPrice = () => Math.ceil(8 * Math.pow(1.45, S.pl.filter(x => x.o).length - 2) * (S.items.diskon ? .7 : 1));
+const upCost = co => Math.round(800 * Math.pow(1.9, co.lvl - 1));
+function step(dt) {
+  S.pl.forEach(pl => { const co = pl.co; if (!co) return; const per = PM[co.p].s / (1 + .6 * (co.lvl - 1)) / (S.items.turbin ? 1.25 : 1), c = cap(co);
+    if (co.stock >= c) { co.prog = 0; return; } co.prog += dt / per; const u = Math.floor(co.prog); if (u) { co.prog -= u; co.stock = Math.min(c, co.stock + u); } });
+}
+function market() { flowTick();
+  PR.forEach(p => { const id = p.id; S.m[id] = Math.min(1.8, Math.max(.5, S.m[id] + (1 - S.m[id]) * .05 + rnd(-.06, .06))); S.sh[id] *= .94; S.sat[id] *= .97; S.h[id].push(price(p)); if (S.h[id].length > 30) S.h[id].shift(); });
+  S.gm = Math.min(1.6, Math.max(.6, S.gm + (1 - S.gm) * .03 + rnd(-.04, .04))); S.gh.push(gRate()); if (S.gh.length > 30) S.gh.shift();
+  if (--S.ev <= 0) { S.ev = Math.round(rnd(15, 35)); const e = EVENTS[Math.random() * EVENTS.length | 0]; (e[1] === 'all' ? PR.map(p => p.id) : e[1]).forEach(id => { S.sh[id] += e[2]; S.fl[id][e[2] > 0 ? 'b' : 's'] = Math.min(260, S.fl[id][e[2] > 0 ? 'b' : 's'] + Math.abs(e[2]) * 150); }); S.news.unshift(e[0]); S.news.length = Math.min(S.news.length, 6); }
+}
+function sellCo(co) { const p = PM[co.p], n = co.stock; if (!n) return 0; const g = n * price(p); S.money += g; S.sat[p.id] = Math.min(.5, S.sat[p.id] + n * .004); S.fl[p.id].s = Math.min(260, S.fl[p.id].s + n * .6); co.stock = 0; return g; }
+
+// ===== PANEL =====
+const spark = (a, w = 80, h = 22) => { const mn = Math.min(...a), mx = Math.max(...a) || 1, r = mx - mn || 1; return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${a[a.length - 1] >= a[0] ? '#2e8b3e' : '#d9534f'}" stroke-width="2" points="${a.map((v, i) => (i * w / (a.length - 1 || 1)).toFixed(1) + ',' + (h - 2 - (v - mn) / r * (h - 4)).toFixed(1)).join(' ')}"/></svg>`; };
+const chg = a => { const d = a.length > 1 ? (a[a.length - 1] / a[a.length - 2] - 1) * 100 : 0; return `<span class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '▲' : '▼'}${Math.abs(d).toFixed(1)}%</span>`; };
+const bt = (a, t, cls = '', dis = false, i = '') => `<button class="b ${cls}" data-a="${a}" data-i="${i}" ${dis ? 'disabled' : ''}>${t}</button>`;
+function renderTabs() { $('#tabs').innerHTML = [['plot', 'PETAK'], ['pasar', 'PASAR'], ['bank', 'BANK'], ['toko', 'TOKO'], ['akun', 'AKUN'], ['invest', 'SAHAM'], ['warga', 'WARGA'], ['dagang', 'DAGANG'], ['forex', 'FOREX']].map(t => `<button class="${tab === t[0] ? 'on' : ''}" data-t="${t[0]}">${t[1]}</button>`).join(''); }
+function panel() {
+  renderTabs(); const el = $('#pn');
+  if (tab === 'pasar') {
+    el.innerHTML = `<h3>PASAR BARANG</h3><p class="note">Harga bergerak naik-turun karena tren, berita, dan stok yang kamu jual. Menjual banyak sekaligus membuat pasar jenuh (harga turun sementara). Banyaknya pembeli dan penjual di pasar juga menggerakkan harga: banyak penjual membuat harga turun, banyak pembeli membuatnya naik.</p>` + PR.map(p => { const tot = S.pl.reduce((s, x) => s + (x.co && x.co.p === p.id ? x.co.stock : 0), 0), h = S.h[p.id];
+      return `<div class="mr"><i style="background:${p.c}"></i><div><b>${p.n}</b> ${chg(h)}<br><span class="note">${fmt(price(p))} 💵 · stok ${tot}${S.sat[p.id] > .05 ? ' · jenuh' : ''}</span><br><span class="note">🧑 ${Math.round(S.fl[p.id].b)} pembeli · ${Math.round(S.fl[p.id].s)} penjual · ${flowLbl(p.id)}</span></div>${tot ? bt('sellp', 'Jual', 'o', false, p.id) : '<span></span>'}${spark(h)}</div>`; }).join('');
+  } else if (tab === 'bank') {
+    const opt = v => Object.entries(CUR).map(([k, c]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${c.ic} ${c.n}</option>`).join('');
+    el.innerHTML = `<h3>BURSA PENUKARAN</h3><div id="bk-top"></div><p class="note">Kurs ikut naik-turun mengikuti pasar dan banyaknya orang yang membeli atau menjual. Biaya tukar 2%.</p>
+      <div class="xrow"><select id="xf" aria-label="Tukar dari">${opt(XF)}</select><b>→</b><select id="xt" aria-label="Menjadi">${opt(XT)}</select></div>
+      <input id="xa" type="number" min="1" placeholder="Jumlah yang ditukar" value="${XA}"><div style="margin:6px 0">${[25, 50, 100].map(n => bt('xpct', n + '%', 'o', false, n)).join('')}${bt('xsw', '⇄ Balik', 'o')}</div>
+      <div class="kv"><span>Kamu punya</span><b id="xh"></b></div><div class="kv"><span>Kamu dapat</span><b id="xp"></b></div>${bt('xch', 'Tukar sekarang', 'g')}${bankMsg ? `<p class="up">${bankMsg}</p>` : ''}`;
+    bankLive();
+  } else if (tab === 'akun') {
+    const U = users(), rows = Object.keys(U).map(k => { let n = 0; try { n = (JSON.parse(localStorage.getItem('gaw_s_' + k)) || {}).nw || 0; } catch (e) {} return [U[k].n, k === USER ? netWorth() : n, k === USER]; }).sort((a, b) => b[1] - a[1]);
+    let code = ''; try { code = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) {}
+    el.innerHTML = `<h3>AKUN</h3><div class="kv"><span>Pemain</span><b>👤 ${esc(USERN)}</b></div><div class="kv"><span>Kekayaan bersih</span><b>${fmt(netWorth())} 💵</b></div>
+      <h3 style="margin-top:14px">PERINGKAT DI PERANGKAT INI</h3>${rows.map((r, i) => `<div class="kv"><span>${i + 1}. ${esc(r[0])}${r[2] ? ' (kamu)' : ''}</span><b>${fmt(r[1])} 💵</b></div>`).join('')}
+      <h3 style="margin-top:14px">KODE SIMPAN</h3><p class="note">Salin kode ini untuk memindahkan progres ke perangkat lain, lalu tempel di kolom impor.</p><textarea readonly rows="3" onclick="this.select()">${code}</textarea>
+      <p class="note" style="margin-top:8px">Impor kode simpan:</p><textarea id="imp" rows="3" placeholder="Tempel kode simpan di sini"></textarea>${bt('imp', 'Impor (menimpa progres)', 'o')}`;
+  } else if (tab === 'toko') {
+    el.innerHTML = `<h3>TOKO EKSKLUSIF</h3><p class="note">Dibeli sekali, berlaku selamanya. Hanya bisa dibayar dengan 💎 Diamond.</p>` + EXC.map(x => `<div class="ex"><div><b>${x[1]}</b><br><span class="note">${x[2]}</span></div>${S.items[x[0]] ? '<b class="up">DIMILIKI</b>' : bt('exc', `${x[3]} 💎`, 'd', S.dia < x[3], x[0])}</div>`).join('');
+  } else {
+    const pl = S.pl[sel];
+    if (!pl) { el.innerHTML = `<h3>KOTA KAMU</h3><p>Klik sebuah petak di peta untuk mulai.</p><div class="kv"><span>Tanah dimiliki</span><b>${S.pl.filter(x => x.o).length} petak</b></div><div class="kv"><span>Perusahaan</span><b>${S.pl.filter(x => x.co).length}</b></div><p class="note">Cara main: bangun perusahaan di tanahmu, pilih barang yang diproduksi, jual stoknya jadi 💵. Tukar 💵 jadi 🪙 di Bank untuk beli tanah baru, lalu 🪙 jadi 💎 untuk barang eksklusif. Perhatikan harga di tab Pasar!</p>${msg ? `<p class="up">${msg}</p>` : ''}`; return; }
+    if (!pl.o) { const lp = landPrice(); el.innerHTML = `<h3>TANAH TERKUNCI</h3><p>Petak ini belum jadi milikmu. Beli dengan 🪙 Gold untuk membangun perusahaan baru.</p><div class="kv"><span>Harga</span><b>${lp} 🪙</b></div><div class="kv"><span>Gold kamu</span><b>${fmt(S.gold)} 🪙</b></div>${bt('land', `Beli tanah (${lp} 🪙)`, 'g', S.gold < lp)}${S.gold < lp ? '<p class="note">Kurang gold. Tukar uangmu di tab BANK.</p>' : ''}`; return; }
+    if (!pl.co) { const pick = pl.pick || 'gandum'; el.innerHTML = `<h3>TANAH KOSONG</h3><p>Pilih barang yang akan diproduksi:</p><div class="chips">${PR.filter(p => p.t === 1).map(p => `<button class="chip ${pick === p.id ? 'on' : ''}" data-a="pick" data-i="${p.id}">${p.n} · ${fmt(price(p))}💵</button>`).join('')}</div>${bt('build', 'Bangun perusahaan (1.000 💵)', '', S.money < 1000)}<hr>
+      <p class="note">Mau langsung besar? Beli perusahaan siap pakai Level 3 (bisa produksi barang tier 2) pakai Gold:</p><div class="chips">${PR.filter(p => p.t <= 2).map(p => `<button class="chip ${(pl.pick2 || 'besi') === p.id ? 'on' : ''}" data-a="pick2" data-i="${p.id}">${p.n}</button>`).join('')}</div>${bt('buyco', 'Beli perusahaan Lv.3 (60 🪙)', 'g', S.gold < 60)}`; return; }
+    const co = pl.co, p = PM[co.p], c = cap(co), per = p.s / (1 + .6 * (co.lvl - 1)) / (S.items.turbin ? 1.25 : 1), pr = price(p), uc = upCost(co);
+    el.innerHTML = `<h3>PERUSAHAAN ${p.n.toUpperCase()}</h3><div class="kv"><span>Level</span><b>${co.lvl}</b></div><div class="kv"><span>Produksi</span><b>${(60 / per).toFixed(1)} / menit</b></div><div class="kv"><span>Harga sekarang</span><b>${fmt(pr)} 💵 ${chg(S.h[p.id])}</b></div>
+      <div class="kv"><span>Stok</span><b>${co.stock} / ${c}</b></div><div class="bar"><i style="width:${co.stock / c * 100}%;${co.stock >= c ? 'background:var(--red)' : ''}"></i></div>${co.stock >= c ? '<p class="dn">Gudang penuh! Jual stok atau produksi berhenti.</p>' : ''}
+      ${bt('sell', `Jual stok (+${fmt(co.stock * pr)} 💵)`, 'o', !co.stock)}${bt('up', `Upgrade Lv.${co.lvl + 1} (${fmt(uc)} 💵)`, '', S.money < uc)}
+      <p style="margin:12px 0 4px"><b>Ganti barang produksi:</b></p><div class="chips">${PR.map(q => `<button class="chip ${q.id === co.p ? 'on' : ''}" data-a="swap" data-i="${q.id}" ${co.lvl < NEED[q.t] ? 'disabled' : ''}>${q.n}${co.lvl < NEED[q.t] ? ' 🔒Lv' + NEED[q.t] : ''}</button>`).join('')}</div><p class="note">Barang tier 2 butuh Level 3, tier 3 butuh Level 5. Mengganti barang akan membuang stok yang tersisa.</p>`;
+  }
+}
+
+// ===== AKSI =====
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-t],[data-a]'); if (!t) return;
+  if (t.dataset.t) { tab = t.dataset.t; panel(); return; }
+  const a = t.dataset.a, i = t.dataset.i, pl = S.pl[sel];
+  if (a === 'pick') pl.pick = i; else if (a === 'pick2') pl.pick2 = i;
+  else if (a === 'land' && S.gold >= landPrice()) { S.gold -= landPrice(); pl.o = true; }
+  else if (a === 'build' && S.money >= 1000) { S.money -= 1000; pl.co = { p: pl.pick || 'gandum', lvl: 1, stock: 0, prog: 0 }; }
+  else if (a === 'buyco' && S.gold >= 60) { S.gold -= 60; pl.co = { p: pl.pick2 || 'besi', lvl: 3, stock: 0, prog: 0 }; }
+  else if (a === 'sell') sellCo(pl.co);
+  else if (a === 'up' && S.money >= upCost(pl.co)) { S.money -= upCost(pl.co); pl.co.lvl++; }
+  else if (a === 'swap') { pl.co.p = i; pl.co.stock = 0; pl.co.prog = 0; }
+  else if (a === 'sellp') S.pl.forEach(x => { if (x.co && x.co.p === i) sellCo(x.co); });
+  else if (a === 'buygold') { const r = gRate(), n = i === 'max' ? Math.floor(S.money / r) : +i; if (n > 0 && S.money >= r * n) { S.money -= r * n; S.gold += n; } }
+  else if (a === 'buydia') { const n = i === 'max' ? Math.floor(S.gold / 25) : +i; if (n > 0 && S.gold >= 25 * n) { S.gold -= 25 * n; S.dia += n; } }
+  else if (a === 'xpct') XA = String(Math.floor(S[XF] * +i / 100));
+  else if (a === 'xsw') { const z = XF; XF = XT; XT = z; }
+  else if (a === 'xch') { const amt = Math.floor(+XA); bankMsg = '';
+    if (XF === XT) bankMsg = 'Pilih dua mata uang yang berbeda.'; else if (!(amt > 0) || amt > S[XF]) bankMsg = 'Jumlah tidak valid atau saldo tidak cukup.';
+    else { const out = quote(XF, XT, amt); if (out < 1) bankMsg = 'Jumlahnya terlalu kecil untuk ditukar.'; else { S[XF] -= amt; S[XT] += out; if (XF !== 'money') S.fl[XF].s = Math.min(260, S.fl[XF].s + amt * 2); if (XT !== 'money') S.fl[XT].b = Math.min(260, S.fl[XT].b + out * 2); bankMsg = `Berhasil: ${fmt(amt)} ${CUR[XF].ic} menjadi ${fmt(out)} ${CUR[XT].ic}`; XA = ''; } } }
+  else if (a === 'imp') { try { const o = JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim())))); if (o && o.pl && o.money !== undefined) { S = o; mig(); sel = -1; initNpc(); } else alert('Kode tidak valid.'); } catch (er) { alert('Kode tidak valid.'); } }
+  else if (a === 'exc') { const x = EXC.find(z => z[0] === i); if (x && !S.items[i] && S.dia >= x[3]) { S.dia -= x[3]; S.items[i] = 1; } }
+  save(); panel();
+});
+$('#sellAll').onclick = () => { let g = 0; S.pl.forEach(x => { if (x.co) g += sellCo(x.co); }); S.news.unshift(g ? `💰 Kamu menjual semua stok seharga ${fmt(g)} 💵` : 'Belum ada stok untuk dijual.'); save(); panel(); };
+$('#rst').onclick = () => { if (confirm('Mulai ulang dari awal? Semua progres akan hilang.')) { fresh(); sel = -1; save(); panel(); } };
+const save = () => { if (!S || !USER) return; S.last = Date.now(); S.nw = netWorth(); try { localStorage.setItem('gaw_s_' + USER, JSON.stringify(S)); } catch (e) {} };
+
+// ===== AKUN (tersimpan di browser ini) =====
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let USER = null, USERN = '', amode = 'login';
+const UK = 'gaw_users';
+const users = () => { try { return JSON.parse(localStorage.getItem(UK)) || {}; } catch (e) { return {}; } };
+const sha = async s => { if (window.crypto && crypto.subtle) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gaw:' + s)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); } return 'x' + btoa(unescape(encodeURIComponent(s))); };
+function netWorth() { let v = S.money + (S.gold + S.dia * dRate()) * gRate(); S.pl.forEach(p => { if (p.co) { v += 1000; for (let l = 1; l < p.co.lvl; l++) v += 800 * Math.pow(1.9, l - 1); } }); Object.entries(S.fx || {}).forEach(([c, q]) => v += q * (S.kurs?.[c]?.p || 0)); Object.values(S.st || {}).forEach(o => v += o.p * o.own / 100); Object.values(S.cr || {}).forEach(o => v += o.p * o.n); return Math.round(v); }
+function loadUser(key) {
+  USER = key; USERN = (users()[key] || {}).n || key; try { localStorage.setItem('gaw_cur', key); } catch (e) {}
+  try { S = JSON.parse(localStorage.getItem('gaw_s_' + key)); } catch (e) { S = null; } if (!S) fresh(); mig();
+  sel = -1; tab = 'plot'; $('#who').textContent = '👤 ' + USERN; $('#auth').hidden = true;
+  const away = Math.min(1800, (Date.now() - S.last) / 1000); if (away > 60 && S.pl.some(p => p.co)) { step(away); S.news.unshift(`⏰ Selama ${Math.round(away / 60)} menit kamu pergi, perusahaanmu terus bekerja.`); }
+  initNpc(); save(); panel();
+}
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { amode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); $('#as').textContent = amode === 'reg' ? 'Buat akun' : 'Masuk'; $('#ae').textContent = ''; });
+$('#af').onsubmit = async e => {
+  e.preventDefault(); const u = $('#au').value.trim(), p = $('#ap').value, U = users(), key = u.toLowerCase(), er = t => $('#ae').textContent = t;
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(u)) return er('Nama pengguna 3-16 karakter: huruf, angka, atau _.');
+  if (p.length < 6) return er('Kata sandi minimal 6 karakter.');
+  const h = await sha(p);
+  if (amode === 'reg') { if (U[key]) return er('Nama pengguna sudah dipakai.'); U[key] = { n: u, h }; try { localStorage.setItem(UK, JSON.stringify(U)); const old = localStorage.getItem('gaw2'); if (old && Object.keys(U).length === 1) localStorage.setItem('gaw_s_' + key, old); } catch (x) {} }
+  else if (!U[key] || U[key].h !== h) return er('Nama pengguna atau kata sandi salah.');
+  $('#af').reset(); er(''); loadUser(key);
+};
+$('#lo').onclick = () => { save(); USER = null; S = null; try { localStorage.removeItem('gaw_cur'); } catch (e) {} $('#auth').hidden = false; $('#who').textContent = ''; };
+
+// ===== KOTA ISOMETRIK (HD) =====
+const cv = $('#cv'), K = cv.width / 320; let cx = cv.getContext('2d');
+const TW = 7.8, TH = 3.9, OX = 160, OY = 50, NT = 121, RD = Array.from({ length: 16 }, (_, i) => i * 8);
+const P = (x, y, z = 0) => [OX + (x - y) * TW / 2, OY + (x + y) * TH / 2 - z];
+const inv = (x, y) => { const u = (x - OX) / (TW / 2), v = (y - OY) / (TH / 2); return [(u + v) / 2, (v - u) / 2]; };
+const rr = (x, y, w, h, r) => { cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, r); else cx.rect(x, y, w, h); };
+const fr = (x, y, w, h, f, r = 0) => { cx.fillStyle = f; rr(x, y, w, h, r); cx.fill(); };
+const lg = (x, y, h, a, b) => { const g = cx.createLinearGradient(x, y, x, y + h); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+const ci = (x, y, r, f) => { cx.fillStyle = f; cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill(); };
+const mix = (hex, a) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, v + a)).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f((n >> 8) & 255) + f(n & 255); };
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+const win = (s, night) => night > .15 ? hash(s) > .25 : hash(s) > .7;
+const poly = (pts, f, st) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = f; cx.fill(); if (st) { cx.strokeStyle = st; cx.lineWidth = .12; cx.stroke(); } };
+const tile = (x, y, w, d, f, st) => poly([P(x, y), P(x + w, y), P(x + w, y + d), P(x, y + d)], f, st);
+function box(x, y, w, d, h, col, z0 = 0) {
+  poly([P(x, y + d, z0), P(x + w, y + d, z0), P(x + w, y + d, z0 + h), P(x, y + d, z0 + h)], col, 'rgba(0,0,0,.22)');
+  poly([P(x + w, y + d, z0), P(x + w, y, z0), P(x + w, y, z0 + h), P(x + w, y + d, z0 + h)], mix(col, -38), 'rgba(0,0,0,.26)');
+  poly([P(x, y, z0 + h), P(x + w, y, z0 + h), P(x + w, y + d, z0 + h), P(x, y + d, z0 + h)], mix(col, 30), 'rgba(0,0,0,.18)');
+}
+function gable(x, y, w, d, h, rh, wall, roof, z0 = 0) {
+  box(x, y, w, d, h, wall, z0); const m = y + d / 2, z = z0 + h;
+  poly([P(x + w, y + d, z), P(x + w, y, z), P(x + w, m, z + rh)], mix(wall, -38), 'rgba(0,0,0,.25)');
+  poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, m, z + rh), P(x, m, z + rh)], roof, 'rgba(0,0,0,.25)');
+}
+function wins(x, y, w, d, h, seed, night, z0 = 0) {
+  if (h < 7) return; const nz = Math.floor((h - 2) / 3), nx = Math.max(1, Math.floor(w * 1.8)), ny = Math.max(1, Math.floor(d * 1.8));
+  for (let j = 0; j < nz; j++) { const za = z0 + 1.6 + j * 3, zb = za + 1.5;
+    for (let i = 0; i < nx; i++) { const u0 = x + (i + .2) / nx * w, u1 = x + (i + .8) / nx * w; poly([P(u0, y + d, za), P(u1, y + d, za), P(u1, y + d, zb), P(u0, y + d, zb)], win(seed + i * 7 + j * 13, night) ? '#ffe9a0' : 'rgba(25,40,60,.8)'); }
+    for (let i = 0; i < ny; i++) { const v0 = y + (i + .2) / ny * d, v1 = y + (i + .8) / ny * d; poly([P(x + w, v0, za), P(x + w, v1, za), P(x + w, v1, zb), P(x + w, v0, zb)], win(seed + 100 + i * 5 + j * 11, night) ? '#d9bd70' : 'rgba(20,32,50,.85)'); } }
+}
+function treeS(sx, sy, s, k) {
+  cx.fillStyle = 'rgba(0,0,0,.2)'; cx.beginPath(); cx.ellipse(sx + .5 * s, sy, 1.2 * s, .5 * s, 0, 0, 6.283); cx.fill();
+  if (k) { fr(sx - .2 * s, sy - 1.6 * s, .4 * s, 1.6 * s, '#5a3d22'); ci(sx, sy - 2.6 * s, 1.5 * s, '#3b8c42'); ci(sx - .5 * s, sy - 3 * s, .8 * s, '#55a95a'); }
+  else { cx.fillStyle = '#5a3d22'; cx.fillRect(sx - .2 * s, sy - s, .4 * s, s); for (let j = 0; j < 3; j++) { const w = (1.5 - j * .4) * s, yy = sy - .8 * s - j * 1.2 * s; poly([[sx - w, yy], [sx + w, yy], [sx, yy - 2.2 * s]], j % 2 ? '#2f7d3a' : '#256a30'); } }
+}
+const tree = (x, y, s = 1, k = 0) => { const p = P(x, y); treeS(p[0], p[1], s, k); };
+const pk2 = (a, q) => a[Math.min(a.length - 1, Math.floor(q * a.length))];
+const GL = ['#7fa6c9', '#6f93b8', '#8fb3d4', '#9bb5c9', '#7b8fa8'], BR = ['#b86a4b', '#a85a45', '#c98b6a'], BEI = ['#d9c9a8', '#c8b89a', '#e6dcc3'], WH = ['#e8e8e8', '#d6dae0', '#f0e2c8'], ROOFS = ['#b0413e', '#8a4b2f', '#6d6f75', '#a3562e'];
+
+// tanah, jalan, hutan (digambar sekali)
+const ground = document.createElement('canvas'); ground.width = cv.width; ground.height = cv.height;
+function paintGround() {
+  const main = cx; cx = ground.getContext('2d'); cx.setTransform(K, 0, 0, K, 0, 0);
+  // Daratan utama menyambung luas ke segala arah; tidak ada garis pantai atau pulau.
+  fr(0, 0, 320, 240, lg(0, 0, 240, '#4c8b4d', '#397641'));
+  const fo = []; for (let i = 0; i < 240; i++) { const x = hash(i * 3.1) * 520 - 100, y = hash(i * 7.7 + 5) * 420 - 90, t = inv(x, y); if (t[0] < -3 || t[0] > 44 || t[1] < -3 || t[1] > 44) fo.push([x, y, hash(i) > .8]); }
+  fo.sort((a, b) => a[1] - b[1]).forEach(f => treeS(f[0], f[1], .75, f[2]));
+  for (let ty = 0; ty < NT; ty++) for (let tx = 0; tx < NT; tx++) {
+    const rx = tx % 8 === 0, ry = ty % 8 === 0; let col;
+    if (rx || ry) col = (tx + ty) % 2 ? '#4b5058' : '#4f545c'; else if (tx % 8 === 1 || tx % 8 === 7 || ty % 8 === 1 || ty % 8 === 7) col = '#cbc7b9'; else col = '#a5b394';
+    tile(tx, ty, 1, 1, col, col);
+    cx.strokeStyle = '#e8d36a'; cx.lineWidth = .22; cx.beginPath();
+    if (ry && !rx && tx % 2) { const a = P(tx + .15, ty + .5), b = P(tx + .85, ty + .5); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); }
+    if (rx && !ry && ty % 2) { const a = P(tx + .5, ty + .15), b = P(tx + .5, ty + .85); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); } cx.stroke();
+  }
+  cx = main;
+}
+
+// blok kota statis (rumah, gedung, taman, danau, stadion), digambar sekali per blok
+const LAY = {}, DK = ['park', 'stadium', 'park', 'lake', 'city'], BH = {}, BHT = Array(25).fill(8);
+function bb(i) { const c = i % 5, r = i / 5 | 0, bx = 8 * c + 1, by = 8 * r + 1; return { c, r, bx, by, ox: OX + (bx - by - 7) * TW / 2 - 2, oy: OY + (bx + by) * TH / 2 - 62, w: 7 * TW + 4, h: 7 * TH + 66 }; }
+function layer(i) {
+  if (LAY[i]) return LAY[i]; const b = bb(i), c = document.createElement('canvas'); c.width = Math.ceil(b.w * K); c.height = Math.ceil(b.h * K);
+  const main = cx; cx = c.getContext('2d'); cx.setTransform(K, 0, 0, K, -b.ox * K, -b.oy * K); BH[i] = decor(b, i); cx = main; return LAY[i] = { c, b };
+}
+function decor(b, i) {
+  const { bx, by, c, r } = b, kind = i >= 20 ? DK[i - 20] : 'city', R = k => hash(i * 17.3 + k * 3.7); let mh = 6;
+  if (kind === 'park' || kind === 'lake') {
+    tile(bx, by, 7, 7, '#6fae68', '#6fae68');
+    if (kind === 'lake') { tile(bx + .8, by + .8, 5.4, 5.4, '#e3d9b5'); tile(bx + 1.2, by + 1.2, 4.6, 4.6, '#3f80ba'); poly([P(bx + 1.6, by + 2), P(bx + 3.4, by + 2), P(bx + 3, by + 2.4), P(bx + 1.2, by + 2.4)], 'rgba(255,255,255,.25)'); }
+    else { tile(bx + 3.2, by, .6, 7, '#d8cfae'); tile(bx, by + 3.2, 7, .6, '#d8cfae'); tile(bx + 2.8, by + 2.8, 1.4, 1.4, '#6cc0e8'); }
+    const ts = []; for (let k = 0; k < 30; k++) ts.push([bx + .5 + R(k) * 6, by + .5 + R(k + 50) * 6, R(k + 99) > .5]);
+    ts.filter(t => kind === 'lake' ? (t[0] < bx + 1.1 || t[0] > bx + 5.9 || t[1] < by + 1.1 || t[1] > by + 5.9) : !((t[0] > bx + 3 && t[0] < bx + 4) || (t[1] > by + 3 && t[1] < by + 4))).sort((a, z) => a[0] + a[1] - z[0] - z[1]).forEach(t => tree(t[0], t[1], 1, t[2]));
+    return 9;
+  }
+  if (kind === 'stadium') {
+    tile(bx, by, 7, 7, '#9a9a92', '#9a9a92'); for (let k = 0; k < 6; k++) tile(bx + .3 + k, by + 6.2, .08, .6, '#fff');
+    box(bx + .6, by + .6, 5.8, .8, 3.2, '#c0392b'); box(bx + .6, by + 1.4, .8, 3.6, 2.4, '#d8d8d8');
+    tile(bx + 1.4, by + 1.4, 4.2, 3.6, '#3f9a45', '#3f9a45'); for (let k = 0; k < 5; k++) tile(bx + 1.4 + k * .84, by + 1.4, .42, 3.6, 'rgba(255,255,255,.07)');
+    cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = .18; cx.beginPath(); [[1.6, 1.6], [5.4, 1.6], [5.4, 4.8], [1.6, 4.8]].forEach((q, k) => { const p = P(bx + q[0], by + q[1]); k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); }); cx.closePath(); cx.stroke();
+    box(bx + 5.6, by + 1.4, .8, 3.6, 2.4, '#d8d8d8'); box(bx + .6, by + 5, 5.8, .8, 2.2, '#c0392b'); for (let k = 0; k < 5; k++) tree(bx + .6 + k * 1.5, by + 6.9, .7, 1); return 8;
+  }
+  const d = Math.max(Math.abs(c - 2), Math.abs(r - 2)); tile(bx, by, 7, 7, '#a2ad92', '#a2ad92');
+  const L = []; for (let gy = 0; gy < 3; gy++) for (let gx = 0; gx < 3; gx++) L.push([gx, gy]); L.sort((a, z) => a[0] + a[1] - z[0] - z[1]);
+  L.forEach(([gx, gy], n) => {
+    const s = i * 31 + n * 7, w = 1.3 + R(n) * .7, dd = 1.3 + R(n + 20) * .7, x = bx + .35 + gx * 2.25 + (2 - w) / 2, y = by + .35 + gy * 2.25 + (2 - dd) / 2;
+    if (R(n + 40) < .12) { tree(x + w / 2, y + dd / 2, 1.1, 1); tree(x + w * .2, y + dd * .8, .8); return; }
+    let h, col; const q = R(n + 60);
+    if (d === 0) { h = 24 + R(n + 5) * 32; col = pk2(GL, q); } else if (d === 1) { h = 11 + R(n + 5) * 20; col = pk2(q < .5 ? BR : BEI, q * 2 % 1); } else { h = 5 + R(n + 5) * 7; col = pk2(BEI.concat(WH), q); }
+    mh = Math.max(mh, h);
+    if (d >= 2 && h < 10 && R(n + 80) < .65) { gable(x, y, w, dd, h * .7, 2.8, col, pk2(ROOFS, R(n + 90))); mh = Math.max(mh, h * .7 + 3); }
+    else { box(x, y, w, dd, h, col); wins(x, y, w, dd, h, s, 0); if (h > 14) box(x + w * .3, y + dd * .3, w * .4, dd * .4, 1.6, '#8a8f96', h); }
+  });
+  for (let k = 0; k < 6; k++) tree(bx + .15 + R(k + 200) * 6.7, by + (k % 2 ? .2 : 6.8), .7, k % 2);
+  return mh + 2;
+}
+
+// petak milik pemain
+const COH = co => PM[co.p].t === 1 ? 14 : PM[co.p].t === 2 ? 22 : 36 + Math.min(co.lvl, 9) * 2;
+function emptyPlot(b) {
+  const { bx, by } = b; tile(bx, by, 7, 7, '#b88d5c', '#b88d5c'); cx.strokeStyle = 'rgba(90,60,30,.3)'; cx.lineWidth = .3;
+  for (let k = 0; k < 6; k++) { const p = P(bx + .8, by + 3.6 + k * .5), q = P(bx + 6.2, by + 3.6 + k * .5); cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); }
+  for (let k = 0; k < 6; k++) { const p = P(bx + 1 + k * .95, by + 4 + (k % 2) * .6); ci(p[0], p[1] - .6, .7, '#58b368'); }
+  box(bx + 3.35, by + 1.6, .25, .25, 4.6, '#6b4426'); const s = P(bx + 3.5, by + 1.7, 6.5); fr(s[0] - 11, s[1] - 3.2, 22, 6.6, '#fff3cf', 1.2);
+  cx.fillStyle = '#4a3426'; cx.font = '700 2.8px Nunito,sans-serif'; cx.textAlign = 'center'; cx.fillText('LAHAN KOSONG', s[0], s[1] - .4); cx.fillText('+ BANGUN', s[0], s[1] + 2.6);
+  tree(bx + .5, by + .5, .8, 1); tree(bx + 6.5, by + .5, .8); tree(bx + .5, by + 6.5, .8);
+}
+function lockTag(b, h) {
+  const s = P(b.bx + 3.5, b.by + 3.5, Math.min(h, 26) + 6); cx.strokeStyle = '#6b4426'; cx.lineWidth = .5; cx.beginPath(); cx.moveTo(s[0], s[1]); cx.lineTo(s[0], s[1] + 7); cx.stroke();
+  fr(s[0] - 11, s[1] - 6, 22, 9, 'rgba(30,20,14,.92)', 2); fr(s[0] - 9.6, s[1] - 4, 5, 4.2, '#f4c430', .8); cx.strokeStyle = '#f4c430'; cx.lineWidth = .6; cx.beginPath(); cx.arc(s[0] - 7.1, s[1] - 4, 1.5, Math.PI, 0); cx.stroke();
+  cx.fillStyle = '#ffe17a'; cx.font = '700 3.2px Nunito,sans-serif'; cx.textAlign = 'center'; cx.fillText(landPrice() + ' 🪙', s[0] + 2.8, s[1] - .6); cx.fillStyle = '#fff'; cx.font = '700 2.3px Nunito,sans-serif'; cx.fillText('TANAH DIJUAL', s[0], s[1] + 2);
+}
+function companyPlot(b, i, co, t, night) {
+  const { bx, by } = b, p = PM[co.p], col = p.c, tier = p.t, lv = Math.min(co.lvl, 9);
+  tile(bx, by, 7, 7, '#b4b4aa', '#b4b4aa'); tile(bx + .3, by + 5.6, 6.4, 1.1, '#9d9d95'); for (let k = 0; k < 6; k++) tile(bx + .6 + k, by + 5.8, .08, .8, 'rgba(255,255,255,.7)');
+  tree(bx + .5, by + .6, .8, 1); tree(bx + 6.5, by + .6, .8); tree(bx + 6.4, by + 4.6, .7, 1);
+  if (tier === 1) { const h = 6.5 + lv * .3; box(bx + 5.1, by + 1.2, 1, 1, 12, '#d8d2c0'); box(bx + 4.9, by + 1, 1.4, 1.4, .8, '#9aa0a6', 12); gable(bx + 1.3, by + 1.4, 3.4, 2.8, h, 4, col, '#b0413e'); wins(bx + 1.3, by + 1.4, 3.4, 2.8, h, i, night); }
+  else if (tier === 2) { const h = 8 + lv * .5; box(bx + 1, by + 1.5, 4.6, 3.4, h, col); wins(bx + 1, by + 1.5, 4.6, 3.4, h, i, night); for (let k = 0; k < 3; k++) box(bx + 1.2 + k * 1.45, by + 1.8, 1.2, 2.8, 2.2, '#6d737a', h);
+    box(bx + 5.2, by + 1.6, .8, .8, 17, '#a0583e'); for (let j = 0; j < 5; j++) { const q = ((t / 1500) + j / 5) % 1, s = P(bx + 5.6, by + 2, 17 + q * 13); ci(s[0] + Math.sin(q * 6 + j) * 1.5 + q * 3, s[1], 1 + q * 2, `rgba(235,235,235,${.7 * (1 - q)})`); } }
+  else { const h = 30 + lv * 2.2; box(bx + .9, by + 1.4, 5.2, 4, 5, mix(col, -25)); box(bx + 2.3, by + 2, 2.4, 2.4, h, col, 5); wins(bx + 2.3, by + 2, 2.4, 2.4, h, i * 3, night, 5); box(bx + 3.35, by + 3.05, .2, .2, 6, '#444', 5 + h); const s = P(bx + 3.45, by + 3.15, 12 + h); ci(s[0], s[1], .7, (t / 500 | 0) % 2 ? '#ff3b30' : '#701'); }
+  const n = Math.min(9, Math.ceil(co.stock / cap(co) * 9)); for (let k = 0; k < n; k++) box(bx + 5.2 + (k % 3) * .55, by + 4.2 + ((k / 3) | 0) * .55, .5, .5, .9, col);
+  const s = P(bx + 3.5, by + 7.1), f = co.stock / cap(co); fr(s[0] - 13, s[1] - 1, 26, 4.6, 'rgba(30,20,14,.9)', 1.4); cx.fillStyle = '#fff'; cx.font = '700 2.7px Nunito,sans-serif'; cx.textAlign = 'center'; cx.fillText(`${p.n} · Lv${co.lvl}`, s[0], s[1] + 2); fr(s[0] - 12, s[1] + 3, 24 * f, .5, f >= 1 ? '#ff5a4f' : '#7be07b', .2);
+}
+
+// NPC, pekerja, mobil
+const SK = ['#f1c9a5', '#e0ac82', '#c68b5e', '#8d5a3b', '#f7d9bd'], HAIR = ['#2b1b12', '#4a2c1a', '#111', '#7a4b24', '#c9a227', '#6b2c2c'], SH = ['#e63946', '#4cc9f0', '#ffd23f', '#58b368', '#9b5de5', '#f08a3c', '#ffffff', '#ff7aa8', '#2a9d8f'], PA = ['#2b3a55', '#3a3a3a', '#5b4636', '#1f4e5f'];
+const pk = a => a[Math.random() * a.length | 0];
+let NPC = [], CARS = [], DRAW = [];
+const lane = (ln, side) => RD[ln] + (side > 0 ? .9 : .1), okSide = (ln, side) => { const v = lane(ln, side); return v < .3 || v > 40.7 ? -side : side; };
+function place(o) { if (o.k === 'x') { o.tx = o.pos; o.ty = lane(o.ln, o.side); } else { o.tx = lane(o.ln, o.side); o.ty = o.pos; } }
+function mkNpc() { const ln = Math.random() * 6 | 0, o = { k: Math.random() < .5 ? 'x' : 'y', ln, side: okSide(ln, Math.random() < .5 ? -1 : 1), pos: rnd(1, 39), dir: Math.random() < .5 ? -1 : 1, sp: rnd(.7, 1.5), skin: pk(SK), hair: pk(HAIR), shirt: pk(SH), pants: pk(PA), ph: rnd(0, 6), mv: 1, idle: 0, tx: 0, ty: 0 }; place(o); return o; }
+const npcTarget = () => Math.min(70, 22 + S.pl.filter(p => p.co).length * 3);
+function initNpc() {
+  NPC = Array.from({ length: npcTarget() }, mkNpc);
+  CARS = Array.from({ length: 14 }, (_, i) => ({ k: i % 2 ? 'x' : 'y', ln: Math.random() * 6 | 0, dir: Math.random() < .5 ? -1 : 1, pos: rnd(0, 40), sp: rnd(2.2, 4.2), c: pk(['#e63946', '#4cc9f0', '#ffd23f', '#9b5de5', '#f08a3c', '#f4f4f4', '#58b368', '#2a2f3a']), tx: 0, ty: 0 }));
+}
+function updNpc(dt) {
+  for (const o of NPC) {
+    if (o.idle > 0) { o.idle -= dt; o.mv = 0; } else {
+      o.mv = 1; const old = o.pos; o.pos += o.dir * o.sp * dt; o.ph += dt * o.sp * 7;
+      for (let j = 0; j < 6; j++) { const c = RD[j] + .5; if ((old - c) * (o.pos - c) < 0) {
+        if (Math.random() < .4) { const cur = lane(o.ln, o.side); o.k = o.k === 'x' ? 'y' : 'x'; o.ln = j; o.side = okSide(j, Math.random() < .5 ? -1 : 1); o.pos = cur; o.dir = Math.random() < .5 ? -1 : 1; }
+        else if (Math.random() < .15) o.idle = rnd(1, 3.5); break; } }
+      if (o.pos < .3 || o.pos > 40.7) { o.dir *= -1; o.pos = Math.max(.3, Math.min(40.7, o.pos)); } }
+    place(o);
+  }
+  for (const c of CARS) { c.pos += c.dir * c.sp * dt; if (c.pos > 43) c.pos = -2; if (c.pos < -2) c.pos = 43; const l = RD[c.ln] + .5 + c.dir * .22; if (c.k === 'x') { c.tx = c.pos; c.ty = l; } else { c.tx = l; c.ty = c.pos; } }
+}
+function human(n, x, y) {
+  const sw = Math.sin(n.ph) * (n.mv ? 1 : 0); cx.save(); cx.translate(x, y); cx.scale(.44, .44); cx.lineCap = 'round';
+  cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(0, .2, 1.6, .6, 0, 0, 6.283); cx.fill();
+  cx.strokeStyle = n.pants; cx.lineWidth = .8; cx.beginPath(); cx.moveTo(-.5, -2); cx.lineTo(-.5 + sw * .9, 0); cx.moveTo(.5, -2); cx.lineTo(.5 - sw * .9, 0); cx.stroke();
+  fr(-1.3, -5, 2.6, 3.2, n.shirt, .9); if (n.vest) fr(-1.3, -4.4, 2.6, 1.4, '#ff8a2b', .3);
+  cx.strokeStyle = n.skin; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(-1.3, -4.6); cx.lineTo(-1.5 - sw * .5, -2.8); cx.moveTo(1.3, -4.6); cx.lineTo(1.5 + sw * .5, -2.8); cx.stroke();
+  ci(0, -6.1, 1.25, n.skin); cx.fillStyle = n.hat ? '#ffd23f' : n.hair; cx.beginPath(); cx.arc(0, -6.3, 1.3, Math.PI, 0); cx.fill(); if (n.box) fr(-1.4, -4.3, 2.8, 2.4, '#c28a4b', .3); cx.restore();
+}
+function drawH(o, tx, ty) { const p = P(tx, ty); o.sx = p[0]; o.sy = p[1]; DRAW.push(o); human(o, p[0], p[1]); }
+function car(c) { const L = .72, W = .32; if (c.k === 'x') { box(c.tx - L / 2, c.ty - W / 2, L, W, 1.1, c.c); box(c.tx - .22, c.ty - W / 2 + .05, .44, W - .1, .6, '#1f2a38', 1.1); } else { box(c.tx - W / 2, c.ty - L / 2, W, L, 1.1, c.c); box(c.tx - W / 2 + .05, c.ty - .22, W - .1, .44, .6, '#1f2a38', 1.1); } }
+const nightAmt = () => { const v = (Math.sin(((Date.now() / 1000) / 200 % 1) * 6.283 - 1.57) + 1) / 2; return v > .65 ? Math.min(1, (v - .65) / .25) : 0; };
+function talk(o) {
+  if (o.job) return pk(['Siap, Bos! Produksi lancar.', `Stok ${PM[o.job.p].n} sudah ${o.job.stock} unit!`, 'Capek tapi semangat!', o.job.stock >= cap(o.job) ? 'Gudang penuh, Bos! Jual dulu dong.' : 'Gudang masih longgar, Bos.']);
+  const mv = PR.map(p => { const h = S.h[p.id]; return { p, d: h.length > 1 ? h[h.length - 1] / h[h.length - 2] - 1 : 0 }; }).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0], fl = PR.map(p => [p, flow(p.id)]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0], r = Math.random();
+  if (r < .2 && Math.abs(fl[1]) > .1) return fl[1] < 0 ? `Banyak orang lagi jual ${fl[0].n}, harganya tertekan.` : `Banyak yang cari ${fl[0].n}, harganya naik!`;
+  if (r < .45 && Math.abs(mv.d) >= .005) return `Harga ${mv.p.n} lagi ${mv.d >= 0 ? 'naik' : 'turun'} ${Math.abs(mv.d * 100).toFixed(1)}%!`; if (r < .6) return `Kurs gold sekarang ${fmt(gRate())} uang.`;
+  if (r < .72 && S.news[0]) return S.news[0].replace(/^\S+\s/, '').slice(0, 56); return pk(['Kota ini makin ramai ya!', 'Aku mau melamar kerja di perusahaanmu!', 'Cuacanya enak buat jalan-jalan.', 'Katanya investasi tanah itu menguntungkan.']);
+}
+function render(t) {
+  fit(); DRAW = []; S.pl.forEach((p, i) => { if (p.x === undefined) { const b = bb(i); p.x = b.bx; p.y = b.by; } if (Math.abs(p.x - p.y) > 7800 || Math.abs(p.x + p.y) > 3000) { p.x = 8 * (-12 - i % 8) + 1; p.y = 8 * (14 + (i / 8 | 0)) + 1; } }); const Q = Z * DPR; cx.setTransform(Q, 0, 0, Q, -camX * Q, -camY * Q); drawWorld(t); const night = nightAmt(), it = [];
+  extra(it, t);
+  it.sort((a, z) => a.d - z.d).forEach(e => e.f());
+  if (sel >= 0 && S.pl[sel]) { const b = sel < 20 ? bb(sel) : { bx: S.pl[sel].x, by: S.pl[sel].y }; cx.strokeStyle = `rgba(255,210,63,${.6 + .4 * Math.sin(t / 220)})`; cx.lineWidth = .9; cx.beginPath(); [P(b.bx, b.by), P(b.bx + 7, b.by), P(b.bx + 7, b.by + 7), P(b.bx, b.by + 7)].forEach((p, k) => k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.stroke(); }
+  DRAW.forEach(o => { if (o.say && t < o.until) { cx.font = '700 2.8px Nunito,sans-serif'; const w = cx.measureText(o.say).width + 4, bx = o.sx - w / 2, by = o.sy - 10;
+      fr(bx, by, w, 5.4, '#fffdf5', 1.5); cx.fillStyle = '#4a3426'; cx.textAlign = 'center'; cx.fillText(o.say, bx + w / 2, by + 3.8); cx.beginPath(); cx.moveTo(o.sx - 1, by + 5.3); cx.lineTo(o.sx, by + 7); cx.lineTo(o.sx + 1, by + 5.3); cx.fillStyle = '#fffdf5'; cx.fill(); } });
+  if (night > 0) { cx.fillStyle = `rgba(12,20,60,${.45 * night})`; cx.fillRect(camX, camY, cv.width / Q, cv.height / Q); cx.globalCompositeOperation = 'lighter';
+    RD.forEach(a => RD.forEach(b2 => { const p = P(a + .5, b2 + .5, 4), g = cx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 11); g.addColorStop(0, `rgba(255,214,120,${.5 * night})`); g.addColorStop(1, 'rgba(255,214,120,0)'); cx.fillStyle = g; cx.fillRect(p[0] - 11, p[1] - 11, 22, 22); }));
+    CARS.forEach(c => { const p = P(c.tx + (c.k === 'x' ? c.dir * .8 : 0), c.ty + (c.k === 'y' ? c.dir * .8 : 0), 1), g = cx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 5); g.addColorStop(0, `rgba(255,240,180,${.5 * night})`); g.addColorStop(1, 'rgba(255,240,180,0)'); cx.fillStyle = g; cx.fillRect(p[0] - 5, p[1] - 5, 10, 10); });
+    cx.globalCompositeOperation = 'source-over'; }
+}
+cv.addEventListener('click', e => {
+  if (!S || moved > 8) return; const b = cv.getBoundingClientRect(), x = camX + (e.clientX - b.left) / Z, y = camY + (e.clientY - b.top) / Z; let best = null, bd = 12;
+  DRAW.forEach(o => { const d = (o.sx - x) ** 2 + (o.sy - 2 - y) ** 2; if (d < bd) { bd = d; best = o; } });
+  if (!best) { const m = LM.find(m => { const q = P(m.x + 3.5, m.y + 3.5, 8); return Math.hypot(q[0] - x, q[1] - y) < 16; }); if (m) { openLM(m); return; } }
+  if (best) { best.say = talk(best); best.until = performance.now() + 4000; return; }
+  pickPlot(x, y);
+});
+
+// ===== DUNIA LUAS, MENU, INSIDEN =====
+const MX = -320, MY = -120, MW = 960, MH = 500;
+let camX = 0, camY = 0, Z = 2.2, DPR = 1, moved = 0, inc = null, incT = 8, walkers = [];
+const LM = [['istana','Istana Presiden',-15,-15,'#f4f1e6',14],['pasar','Pasar Raya',49,9,'#e07a3f',8],['bank','Bank Kota',9,49,'#d9c9a8',12],['pabrik','Pabrik Negara',49,49,'#8b939c',11],['port','Pelabuhan Ekspor',65,-15,'#4f7fa8',7],['toko','Mall Eksklusif',-15,65,'#8a6bbf',15]].map(a => ({ id: a[0], n: a[1], x: a[2], y: a[3], c: a[4], h: a[5] }));
+function paintGround() {}
+function fit() {
+  DPR = Math.min(2, devicePixelRatio || 1); const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * DPR) || cv.height !== Math.round(h * DPR)) { cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); }
+  camX = Math.max(160 - 650 * KM, Math.min(160 + 550 * KM - w / Z, camX)); camY = Math.max(128 - 100 * KM, Math.min(128 + 100 * KM - h / Z, camY));
+}
+let mark = null;
+const goTo = (x, y) => { Z = 2.2; mark = { x, y, t: performance.now() }; const go = () => { const p = P(x + 3.5, y + 3.5), w = cv.clientWidth, open = document.querySelector('aside.open'), off = w > 800 && open ? 210 : 0, offY = w <= 800 && open ? cv.clientHeight * .27 : 0; camX = p[0] - (w / 2 - off) / Z; camY = p[1] - (cv.clientHeight / 2 - offY) / Z; }; go(); setTimeout(go, 0); };
+const zoom = (f, mx = cv.clientWidth / 2, my = cv.clientHeight / 2) => { const n = Math.max(1.4, Math.min(7, Z * f)); camX += mx / Z - mx / n; camY += my / Z - my / n; Z = n; };
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; moved = 0; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); camX -= dx / Z; camY -= dy / Z; drag = [e.clientX, e.clientY]; });
+addEventListener('pointerup', () => drag = null); addEventListener('pointercancel', () => drag = null);
+cv.addEventListener('wheel', e => { e.preventDefault(); const b = cv.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.12 : .89, e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const d = { ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0], ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1] }[e.key]; if (d) { camX += d[0] * 14; camY += d[1] * 14; } if (e.key === 'Escape') shut(); });
+
+const side = $('aside'), dock = document.createElement('div'), al = document.createElement('div');
+const openD = () => side.classList.add('open'), shut = () => side.classList.remove('open');
+dock.id = 'dock'; al.id = 'al'; al.className = 'card'; al.hidden = true; $('main').append(dock, al);
+dock.innerHTML = '<button class="b g" data-d="menu">☰ Menu</button><button class="b" data-d="tp">🧭 Teleport</button><button class="b" data-d="+">＋</button><button class="b" data-d="-">－</button>';
+const TABS = { pasar: 'pasar', bank: 'bank', toko: 'toko', akun: 'akun', plot: 'plot' };
+dock.onclick = e => { const d = e.target.dataset.d; if (!d) return; if (d === '+') zoom(1.25); else if (d === '-') zoom(.8); else if (d === 'menu') { if (side.classList.contains('open')) shut(); else { al.hidden = true; lmNow = null; panel(); openD(); } } else if (d === 'tp') { shut(); teleport(); } else if (!TABS[d]) { const m = LM.find(q => q.id === d); shut(); goTo(m.x, m.y); openLM(m); } else { const same = side.classList.contains('open') && tab === TABS[d]; tab = TABS[d]; panel(); same ? shut() : openD(); } };
+const ACT = { istana: [['Minta bantuan modal (+500 💵)', 120, 0, () => S.money += 500], ['Lobi turunkan inflasi (1500 💵)', 30, 1500, () => S.inf = 1], ['Redakan insiden (800 💵)', 5, 800, () => inc && (inc.left = 0)]],
+  pabrik: [['Kerja shift (+150 💵)', 30, 0, () => S.money += 150]], port: [['Ekspor semua stok (+20%)', 60, 0, () => S.pl.forEach(x => { if (x.co) S.money += Math.round(sellCo(x.co) * .2); })]] };
+let lmNow = null;
+function openLM(m) {
+  if (TABS[m.id]) { tab = TABS[m.id]; panel(); openD(); return; }
+  lmNow = m; al.hidden = false; S.cd = S.cd || {};
+  al.innerHTML = `<h3>${m.n}</h3><p class="note">${INFO[m.id]}</p>` + (ACT[m.id] || []).map((a, i) => { const w = Math.ceil(((S.cd[m.id + i] || 0) - Date.now()) / 1000); return `<button class="b" data-x="${i}" ${w > 0 || S.money < a[2] ? 'disabled' : ''}>${a[0]}${w > 0 ? ' · ' + w + 's' : ''}</button>`; }).join('') + '<button class="b o" data-x="c">Tutup</button>';
+}
+al.onclick = e => { const x = e.target.dataset.x; if (x === undefined) return; if (x === 'c') { al.hidden = true; lmNow = null; return; } if (x.startsWith('f:')) { const m = LM.find(q => q.id === x.slice(2)); al.hidden = true; goTo(m.x, m.y); openLM(m); return; } if (x.startsWith('p:')) { const i = +x.slice(2), q = posPetak(i); al.hidden = true; goTo(q.x, q.y); sel = i; tab = 'plot'; panel(); openD(); return; } if (x === 'air' || x === 'har') { const n = +$('#ng').value, b = x === 'air' ? airPos(n) : port(n); al.hidden = true; goTo(b.i * 8 + 1, b.j * 8 + 1); return; } if (x === 'neg') { const km = negKm(+$('#ng').value); camX = 160 + km * KM - cv.clientWidth / Z / 2; camY = 128 - cv.clientHeight / Z / 2; al.hidden = true; return; } if (x === 'tp') { camX = 160 + (+$('#tx').value || 0) * KM - cv.clientWidth / Z / 2; camY = 128 + (+$('#ty').value || 0) * KM - cv.clientHeight / Z / 2; al.hidden = true; return; } if (x === 'go') { goTo(inc.at.x, inc.at.y); return; } const a = ACT[lmNow.id][x]; const m = lmNow; S.money -= a[2]; S.cd[m.id + x] = Date.now() + a[1] * 1000; a[3](); save(); if (lmNow) openLM(m); };
+
+// [judul, lokasi, inflasi, barang, perubahan, baju, teriakan]
+const INC = [['✊ Demo harga di depan Istana!',0,.18,['gandum','kopi'],.25,'#d9534f',['Turunkan harga!','Rakyat lapar!','Presiden, dengar kami!']],
+  ['🔥 Kebakaran di Pabrik Negara!',3,.08,['kayu','besi','elek'],.4,'#ff8a2b',['Air! Cepat!','Awas api!','Selamatkan stok!']],
+  ['🪧 Buruh mogok kerja!',3,.12,['mobil','chip','kain'],.3,'#3b6fd0',['Naikkan upah!','Mogok!','Kami bukan robot!']],
+  ['🚢 Kapal impor raksasa merapat!',4,-.15,['gandum','kain','elek'],-.3,'#f4f4f4',['Barang murah!','Borong!','Antre ya!']],
+  ['🛍️ Panic buying di Pasar Raya!',1,.15,['gandum','batu','kopi'],.35,'#9b5de5',['Stok habis!','Saya duluan!','Harga naik lagi?!']]];
+function startInc(n) {
+  const d = INC[n ?? (Math.random() * INC.length | 0)], at = LM[d[1]];
+  S.inf = Math.max(.7, Math.min(1.6, (S.inf || 1) + d[2])); d[3].forEach(id => S.sh[id] += d[4]); S.news.unshift(d[0]); S.news.length = Math.min(6, S.news.length);
+  inc = { d, at, left: 35, a: Array.from({ length: 28 }, (_, i) => ({ x: at.x + rnd(-14, 20), y: at.y + 8, gx: at.x + (i % 7), gy: at.y + 7.5 + (i / 7 | 0) * .8, ph: i, mv: 1, skin: SK[i % 5], hair: HAIR[i % 6], shirt: d[5], pants: '#2b3a55' })) };
+  if (al.hidden) al.innerHTML = `<b>${d[0]}</b><br>Harga ${d[2] > 0 ? 'naik (inflasi)' : 'turun (deflasi)'} <button class="b o" data-x="go">Lihat lokasi</button><button class="b" data-x="c">Tutup</button>`, al.hidden = false;
+}
+setInterval(() => {
+  if (!S) return; S.inf = 1 + ((S.inf || 1) - 1) * .99;
+  if (inc) { if (--inc.left <= 0) { inc = null; incT = rnd(30, 60); if (al.querySelector('[data-x=go]')) al.hidden = true; } } else if (--incT <= 0) startInc();
+  if (lmNow) openLM(lmNow);
+  $('#who').textContent = `👤 ${USERN} · Inflasi ${Math.round((S.inf - 1) * 100)}%`;
+}, 1000);
+walkers = Array.from({ length: 70 }, (_, i) => ({ ln: -32 + 8 * (i % 14), v: rnd(-39, 79), dir: i % 3 ? 1 : -1, car: i % 4 === 0, ax: i % 2, ph: i, mv: 1, skin: SK[i % 5], hair: HAIR[i % 6], shirt: ['#e63946','#58b368','#f08a3c','#4cc9f0'][i % 4], pants: '#333', c: ['#ffd23f','#e63946','#f4f4f4'][i % 3] }));
+let pt0 = 0;
+const dk = (x, y) => { const i = Math.floor(x / 8), j = Math.floor(y / 8); return (i + j) * 16 + (x - i * 8 + y - j * 8) / 4; };
+function extra(it, t) {
+  space(it, t);
+  const dt = Math.min(.1, (t - pt0) / 1000); pt0 = t;
+  drawLM = m => {
+    const { x, y, h, c } = m; tile(x, y, 7, 7, '#cbc7b9');
+    if (m.id === 'nuklir') { box(x + 4, y + 3.5, 2.6, 2.6, 7, c); wins(x + 4, y + 3.5, 2.6, 2.6, 7, 3, 0);
+      for (const [a, b] of [[1.8, 1.8], [2, 5]]) { [1.5, 1.15, .95, 1.1].forEach((r, k) => box(x + a - r, y + b - r, r * 2, r * 2, 4.5, k % 2 ? '#c9ccc6' : c, k * 4.5));
+        for (let k = 0; k < 6; k++) { const u = (performance.now() / 2500 + k / 6) % 1, v = P(x + a, y + b, 19 + u * 14); ci(v[0] + u * 4, v[1], 2 + u * 3, `rgba(240,240,240,${.8 * (1 - u)})`); } } }
+    else if (m.id === 'istana') { box(x + .5, y + 1, 6, 3.5, 9, c); box(x + 2.3, y + 1.5, 2.4, 2.4, 6, c, 9); gable(x + 2.5, y + 1.7, 2, 2, 1, 6, c, '#c9a227'); for (let k = 0; k < 6; k++) box(x + .8 + k, y + 4.8, .3, .3, 8, '#fff'); box(x + 6.4, y + 6, .12, .12, 16, '#666'); const f = P(x + 6.4, y + 6, 16); fr(f[0], f[1], 6, 2, '#d62828'); fr(f[0], f[1] + 2, 6, 2, '#fff'); }
+    else { box(x + 1, y + 1, 5, 4, h, c); wins(x + 1, y + 1, 5, 4, h, x + y, 0); if (m.id === 'pabrik') box(x + 4.8, y + 1.2, .9, .9, 20, '#a0583e'); if (m.id === 'port') box(x + 6, y + 5, .4, .4, 18, '#f4c430'); }
+    const q = P(x + 3.5, y + 3.5, h + 14); cx.font = '800 4px Nunito,sans-serif'; cx.textAlign = 'center'; const w = cx.measureText(m.n).width + 5; fr(q[0] - w / 2, q[1] - 4, w, 6, '#2a1d15', 2); cx.fillStyle = '#ffe17a'; cx.fillText(m.n, q[0], q[1] + .4);
+  };
+  if (!inc) return; const { d, at } = inc;
+  inc.a.forEach((o, i) => { const dx = o.gx - o.x, dy = o.gy - o.y, l = Math.hypot(dx, dy); o.mv = 1; if (l > .2) { o.x += dx / l * dt * 4; o.y += dy / l * dt * 4; } o.ph += dt * 9;
+    if (i % 6 === 0 && (t / 1500 + i / 6 | 0) % 3 === 0) { o.say = d[6][(i / 6 | 0) % 3]; o.until = t + 100; } else o.say = '';
+    it.push({ d: dk(at.x, at.y) + 9 + (o.y - at.y) / 100, f: () => { const hop = Math.max(0, Math.sin(t / 150 + i)) * 1.2, p = P(o.x, o.y, hop); o.sx = p[0]; o.sy = p[1]; DRAW.push(o); human(o, p[0], p[1]); if (i % 3 === 0 && d[1] !== 4) { fr(p[0] - .15, p[1] - 8, .3, 4, '#6b4a2c'); fr(p[0] - 2.5, p[1] - 10.5, 5, 3, '#fffdf5', .4); fr(p[0] - 1.6, p[1] - 9.4, 3.2, .7, '#d9534f'); } } }); });
+  if (d[1] === 0) for (let k = 0; k < 7; k++) it.push({ d: dk(at.x, at.y) + 9.5, f: () => drawH({ ph: 0, mv: 0, hat: 0, skin: SK[k % 5], hair: '#111', shirt: '#2b3a55', pants: '#111' }, at.x + k, at.y + 6.6) });
+  if (d[0].startsWith('🔥')) it.push({ d: dk(at.x, at.y) + 10, f: () => { for (let k = 0; k < 45; k++) { const q = (t / 900 + hash(k)) % 1, p = P(at.x + 1 + hash(k + 1) * 4, at.y + 1 + hash(k + 2) * 3, at.h + q * 18); ci(p[0], p[1], 1 + q * 2.5, q < .4 ? '#ff6a1f' : `rgba(60,60,60,${1 - q})`); } } });
+}
+
+// ===== DUNIA 200.000 x 20.000 KM (1 blok = 1 km, digambar saat terlihat) =====
+const KM = 62.4, XMAX = 100000 * KM, YMAX = 10000 * KM, SPR = {}, VH = [0, 14, 8, 20, 30, 7, 0, 2, 5, 9, 16, 14, 2, 3, 6, 18, 6];
+const own = (x, y) => S.pl.find(p => p.x === x && p.y === y) || null;
+// 0 dijual,1 proyek,2 rumah,3 apartemen,4 gedung kaca,5 hutan,6 danau,7 sawah,8 pasar,9 sekolah,10 RS,11 masjid,12 lapangan,13 surya,14 ternak,15 pabrik,16 taman
+const rnd2 = (i, j, k) => hash(i * 12.9898 + j * 4.1414 + k * 7.77);
+const ruinAge = (i, j) => { const a = S.ruin?.[i + ',' + j]; return a === undefined ? null : (S.dev || 0) - a; };
+const prog = (i, j) => { const r = ruinAge(i, j); return r !== null && r < 90 ? r / 90 : ((S.dev || 0) + rnd2(i, j, 2) * 900) / 150; };
+// sungai panjang & danau besar
+const mod = (a, n) => ((a % n) + n) % n;
+const coast = d => 21 + Math.round(3 * Math.sin(d / 11) + 2 * Math.sin(d / 4.3));
+const isSea = (i, j) => i + j >= coast(i - j);
+const isWater = (i, j) => { if (isSea(i, j)) return true; if (isWall(i, j) || isAir(i, j) !== null || i >= -1 && i <= 5 && j >= -1 && j <= 5) return false;
+  if (mod(j - Math.round(4 * Math.sin(i / 7)) + 12, 44) < 2 || mod(i - Math.round(5 * Math.sin(j / 9)) - 19, 70) < 2) return true;
+  const a = Math.floor(i / 34), b = Math.floor(j / 34), dx = i - (a * 34 + 17), dy = j - (b * 34 + 17), r = 4 + hash(a * 5.1 + b * 9.7) * 6;
+  return Math.hypot(dx, dy) + Math.sin(dx * .9) + Math.cos(dy * .7) < r; };
+const vr = (i, j) => isWater(i, j) ? (mod(i, 6) === 0 ? 1 : 0) + (mod(j, 6) === 0 ? 2 : 0) : rnd2(i, j, 5) * 6 | 0;
+const kind = (i, j) => { if (isWater(i, j)) return 17; const x = ruinAge(i, j); if (x !== null && x < 90) return 1; const r = rnd2(i, j, 1); if (r < .07) return 0;
+  if (r < .55) { const age = (S.dev || 0) + rnd2(i, j, 2) * 900; return age < 150 ? 1 : age < 800 ? 2 : rnd2(i, j, 3) < .65 ? 3 : 4; }
+  return 5 + Math.floor(rnd2(i, j, 4) * 12); };
+const isCity = (i, j) => false && i >= 0 && i < 5 && j >= 0 && j < 5;
+const isBase = (i, j) => i >= 11 && i <= 14 && j >= 1 && j <= 4;
+const isWall = (i, j) => { const d = i - j; return !isSea(i, j) && mod(d - 100, 200) === 0 && d >= -1100 && d <= 900; };
+const isLM = (i, j) => isWall(i, j) || isBase(i, j) || isAir(i, j) !== null || isHar(i, j) || LM.some(m => m.x === i * 8 + 1 && m.y === j * 8 + 1);
+function sprite(k, v = 0, ground = false) {
+  const key = k + '_' + v + (ground ? 'g' : ''); if (SPR[key]) return SPR[key];
+  const c = document.createElement('canvas'); c.width = 64 * 4; c.height = 74 * 4; const old = cx; cx = c.getContext('2d'); cx.setTransform(4, 0, 0, 4, -128 * 4, -8 * 4);
+  const R = n => hash(k * 31 + v * 17 + n), C = n => ['#d9c9a8', '#e6dcc3', '#8fb3d4', '#e9a178', '#b7d3a8', '#d7a6c4', '#f0d47a'][R(n) * 7 | 0], roof = n => ['#b0413e', '#4a6fa5', '#3f7d55', '#7a4b8c', '#8a5a33'][R(n + 9) * 5 | 0];
+  const slab = f => tile(1, 1, 7, 7, f, f), four = fn => { for (let n = 0; n < 4; n++) fn(1.6 + (n % 2) * 3.3 + R(n) * .4, 1.6 + (n >> 1) * 3.3 + R(n + 4) * .4, n); };
+  const bld = (x, y, w, d, h, col, n = 1) => { box(x, y, w, d, h, col); wins(x, y, w, d, h, k + v * 7 + n, 0); };
+  if (ground) { tile(0, 0, 8, 8, '#4d525a', '#4d525a'); slab(k === -1 ? '#a5b394' : k === 6 ? '#6fae68' : [0, 5, 7, 14, 16].includes(k) ? ['#6fae68', '#7db86f', '#66a362'][v % 3] : '#c4c1b2'); if (k === 1) slab('#c9a875'); if (k === 17) { tile(0, 0, 8, 8, '#3a7fc4', '#3a7fc4'); tile(2, 3, 2.2, .18, '#8fc4ee'); tile(5, 6, 1.6, .18, '#8fc4ee'); if (v & 1) { tile(0, 0, 1, 8, '#8b6b4a'); box(0, 0, .12, 8, .8, '#d9c49b'); } if (v & 2) { tile(0, 0, 8, 1, '#8b6b4a'); box(0, 1, 8, .12, .8, '#d9c49b'); } } cx = old; return SPR[key] = c; }
+  if (k === 2 || k === 3) for (let n = 0; n < 16; n++) { const x = 1.25 + (n % 4) * 1.68, y = 1.25 + (n / 4 | 0) * 1.68;
+    if (R(n + 60) < .1) { tree(x + .6, y + .6, .6, n % 2); continue; }
+    if (k === 2) { const h = 1.7 + R(n + 3) * 1.5; gable(x, y, 1.15, 1.1, h, 1.3, C(n), roof(n)); box(x + .45, y + 1.1, .22, .04, .9, '#4a2e1c'); box(x + .12, y + 1.1, .2, .04, .5, '#bfe9ff', .8); box(x + .82, y + 1.1, .2, .04, .5, '#ffe9a0', .8); }
+    else { const h = 5 + R(n) * 10; bld(x, y, 1.15, 1.15, h, C(n), n); box(x + .08, y + .08, 1, 1, .4, roof(n), h); box(x + .3, y + .3, .35, .3, .6, '#9aa0a6', h + .4); } }
+  if (k === 4) { const col = ['#6f93b8', '#5fa8a0', '#8a7fb8', '#7b8fa8', '#b89a6f', '#6f9fd8'][v]; bld(1.8, 1.8, 5.2, 5.2, 4, '#d8d2c0'); box(2.6, 2.6, 3.4 - v % 2, 3, 18 + v * 2, col, 4); wins(2.6, 2.6, 3.4 - v % 2, 3, 18 + v * 2, v * 5, 0, 4); }
+  if (k === 5) for (let n = 0; n < 14; n++) tree(1.5 + R(n) * 6, 1.5 + R(n + 20) * 6, .7 + R(n + 40) * .6, v % 3 === 0 || R(n + 50) > .7);
+  if (k === 6) { tile(1.6 + v * .15, 1.6, 5.6 - v * .3, 5.6, '#3f80ba'); box(3 + R(1) * 2, 3 + R(2) * 2, 1.2, .5, .6, roof(1)); tree(1.4, 7, 1); tree(7, 1.4, .8); }
+  if (k === 7) for (let n = 0; n < 9; n++) { tile(1.3, 1.3 + n * .72, 6.4, .5, v % 2 ? (n % 2 ? '#e2c65a' : '#cdae45') : (n % 2 ? '#7fbf4f' : '#5d9e3c')); }
+  if (k === 8) for (let n = 0; n < 6; n++) { const x = 1.6 + (n % 3) * 2, y = 2 + (n / 3 | 0) * 3; box(x, y, 1.2, 1, 1.4, '#8a5a33'); box(x - .2, y - .2, 1.6, 1.4, .5, ['#e63946', '#ffd23f', '#4cc9f0', '#58b368'][(n + v) % 4], 3.2); }
+  if (k === 9) { bld(1.6, 1.6, 5.6, 2, 6, C(1)); gable(1.6, 1.6, 5.6, 2, 6, 2, C(1), '#b0413e'); box(6, 6, .15, .15, 11, '#777'); box(6.1, 6, 1.4, .1, 2, '#d62828', 9); tile(2, 4.6, 3.4, 2.4, '#d98c5f'); }
+  if (k === 10) { bld(2, 2, 4.6, 3.6, 13 + v, '#f4f4f4'); box(3.9, 3, .8, 1.8, .6, '#d62828', 13 + v); box(3.4, 3.5, 1.8, .8, .7, '#d62828', 13 + v); box(5.8, 6, 1.3, .8, 1.3, '#fff'); }
+  if (k === 11) { bld(2, 2, 4, 4, 6, v % 2 ? '#f4f1e6' : '#cfe3d4'); const q = P(4, 4, 8); cx.fillStyle = ['#3f9d6b', '#c9a227', '#4a86b8'][v % 3]; cx.beginPath(); cx.arc(q[0], q[1], 7, Math.PI, 0); cx.fill(); box(6.4, 2, .6, .6, 14, '#f4f1e6'); }
+  if (k === 12) { tile(1.2, 1.2, 6.6, 6.6, '#4f9a4a'); tile(1.8, 1.8, 5.4, 5.4, ['#5cab55', '#c96a48', '#4a86b8'][v % 3], '#fff'); tile(4.4, 1.8, .15, 5.4, '#fff'); box(1.8, 3.8, .2, 1.4, 2, '#fff'); box(7, 3.8, .2, 1.4, 2, '#fff'); }
+  if (k === 13) for (let n = 0; n < 12; n++) box(1.4 + (n % 3) * 2.2, 1.4 + (n / 3 | 0) * 1.6, 1.7, .9, .4, v % 2 ? '#1f3a66' : '#2b5a8a', 1);
+  if (k === 14) { gable(1.6, 1.6, 2.6, 2.2, 5, 3, '#c0493f', '#6d4a3a'); for (let n = 0; n < 6; n++) { const x = 2 + R(n) * 4.6, y = 4.6 + R(n + 7) * 2; box(x, y, .7, .45, 1, v % 2 ? '#8d5a3b' : '#f4f4f4', .5); } }
+  if (k === 15) { bld(1.6, 2.4, 5.4, 3.4, 7, ['#8b939c', '#a08a78', '#7f9a9a'][v % 3]); for (let n = 0; n <= v % 3; n++) box(2 + n * 1.7, 1.4, .8, .8, 16, '#a0583e'); }
+  if (k === 16) { tile(1.4, 4.2, 6.4, .7, '#e3d9b5'); box(2, 2, .2, .2, 5, '#e63946'); box(3.4, 2, .2, .2, 5, '#e63946'); box(2, 2, 1.6, .2, .3, '#e63946', 5); box(5, 5.4, 1.8, .8, 2.5, ['#ffd23f', '#4cc9f0', '#f08a3c'][v % 3]); for (let n = 0; n < 5; n++) tree(1.6 + n * 1.4, 7, .8, n % 2); tree(6.5, 2.2, 1.3); }
+  cx = old; return SPR[key] = c;
+}
+let drawLM = () => {};
+let peers = () => {};
+function drawWorld(t) {
+  const Q = Z * DPR, W = cv.width / Q, H = cv.height / Q, s0 = Math.floor((camY - 50) / 15.6) - 3, s1 = Math.ceil((camY + H - 50) / 15.6) + 3, d0 = Math.floor((camX - 160) / 31.2) - 2, d1 = Math.ceil((camX + W - 160) / 31.2) + 2;
+  cx.fillStyle = '#478547'; cx.fillRect(camX, camY, W, H);
+  const mine = new Map(S.pl.map((p, n) => [p.x + ',' + p.y, n])), grow = 1 + Math.min(2, (S.dev || 0) / 400 | 0);
+  const who = (n, x, y, o = {}) => { const m = { sx: 0, sy: 0, skin: SK[n % 5], hair: HAIR[n % 6], shirt: ['#e63946', '#58b368', '#f08a3c', '#4cc9f0', '#9b5de5', '#ffd23f'][n % 6], pants: '#2b3a55', ph: t / 100 + n, mv: 1, ...o }, q = P(x, y); human(m, q[0], q[1]); if (cur) { m.sx = q[0] + cur[0]; m.sy = q[1] + cur[1]; DRAW.push(m); } };
+  let cur = null;
+  for (let s = s0; s <= s1; s++) for (let d = d0; d <= d1; d++) { if ((s + d) & 1) continue; const i = (s + d) / 2, j = (s - d) / 2, flat = isCity(i, j) || isLM(i, j) || mine.has((i * 8 + 1) + ',' + (j * 8 + 1)) && S.pl[mine.get((i * 8 + 1) + ',' + (j * 8 + 1))].o;
+    if (!flat && isWater(i, j)) water(i, j, s * 15.6, d * 31.2, t); else cx.drawImage(sprite(flat ? -1 : kind(i, j), flat ? 0 : vr(i, j), true), d * 31.2 + 128, s * 15.6 + 8, 64, 74);
+    if (!isWater(i, j)) { cx.save(); cx.translate(d * 31.2, s * 15.6); cx.globalAlpha = .16; tile(0, 0, 8, 8, flag(negAt((i - j) / 2))); cx.restore(); } }
+  for (let s = s0; s <= s1; s++) for (let d = d0; d <= d1; d++) {
+    if ((s + d) & 1) continue; const i = (s + d) / 2, j = (s - d) / 2, X = d * 31.2, Y = s * 15.6, city = isCity(i, j), n = mine.get((i * 8 + 1) + ',' + (j * 8 + 1)), pl = city ? null : S.pl[n], flat = city || isLM(i, j) || pl?.o, k = flat ? -1 : kind(i, j), h = Math.abs(i * 7 + j * 13);
+    peers(i, j, t);
+    const air = isAir(i, j), har = isHar(i, j);
+    if ((air !== null || har) && !pl?.o) { cx.save(); cx.translate(X, Y); air !== null ? airport(air) : harbor(t, i, j); cx.restore(); continue; }
+    if (isBase(i, j) && !pl?.o) { cx.save(); cx.translate(X, Y); base(i - 11, j - 1, t); cx.restore(); continue; }
+    if (city || isLM(i, j)) { const m = LM.find(q => q.x === i * 8 + 1 && q.y === j * 8 + 1); if (m) drawLM(m); if (isWall(i, j)) { cx.save(); cx.translate(X, Y); wall(t, i, j); cx.restore(); } continue; }
+    cx.save(); cx.translate(X, Y); cur = [X, Y];
+    if (k === 17 && !pl?.o) { if (!isSea(i, j) && hash(i * 5.7 + j * 2.3) < .08) for (let q = 0; q < 3; q++) { const a = P(3 + q + Math.sin(t / 1400 + q), 4 + q * .5); ci(a[0], a[1], .9, '#fff'); ci(a[0] + .8, a[1] - .5, .5, '#f4a62a'); } cx.restore(); continue; }
+    const along = (q, sp) => (t / sp + q * 2.7 + h) % 8;
+    if (!pl?.o && k !== 6) for (let q = 0; q < grow; q++) q % 2 ? who(h + q, along(q, 1100), .5) : who(h + q, .5, along(q, 1300));
+    if (hash(i * 3.3 + j * 9.1) < .2) car({ tx: (t / 400 + h) % 8, ty: .4, k: 'x', c: ['#ffd23f', '#e63946', '#f4f4f4', '#4cc9f0'][h % 4] });
+    cx.restore(); cx.drawImage(sprite(k, flat ? 0 : vr(i, j)), X + 128, Y + 8, 64, 74); cx.save(); cx.translate(X, Y);
+    if (pl?.o) { const b = { bx: 1, by: 1 }; if (pl.co) { companyPlot(b, n, pl.co, t, 0); who(n, 2 + Math.abs((t / 600 + n) % 10 - 5), 7.3, { hat: 1, vest: 1 }); } else emptyPlot(b); }
+    else {
+      const go = (q, sp) => Math.abs((t / sp + q * 5.3 + h) % 12 - 6) + 1.2;
+      if (k === 0) lockTag({ bx: 1, by: 1 }, 4);
+      if (k === 1) { build(prog(i, j), h); for (let q = 0; q < 4; q++) who(h + q, go(q, 900), 7.7, { hat: 1, vest: 1, box: q % 2 === 0 }); }
+      else if (k === 7) { who(h, go(0, 1800), 3, { hat: 1 }); who(h + 2, go(1, 2200), 5.8, { hat: 1 }); }
+      else if (k === 12) { for (let q = 0; q < 5; q++) who(q < 3 ? 0 : 3, 2.4 + (q % 3) * 1.6 + Math.sin(t / 500 + q) * .8, 2.8 + (q % 2) * 2.6 + Math.cos(t / 700 + q * 2)); const a = P(4.5 + Math.sin(t / 600) * 2, 4.5 + Math.cos(t / 470) * 1.8, 1); ci(a[0], a[1], .8, '#fff'); }
+      else if (k === 8 || k === 9 || k === 16) for (let q = 0; q < 3; q++) who(h + q, go(q, 1100), 7.7);
+    }
+    cx.restore();
+  }
+}
+setInterval(() => { if (!S) return; S.dev = (S.dev || 0) + 1; const pop = 1200 + S.dev * 7; $('#r4') || $('.res').insertAdjacentHTML('beforeend', '<div id="r4"></div>'); $('#r4').textContent = '👥 ' + fmt(pop);
+  if (S.dev % 60 === 0) log(`🏗️ Warga menyelesaikan bangunan baru. Penduduk: ${fmt(pop)} jiwa.`);
+}, 1000);
+function pickPlot(x, y) {
+  for (let z = 30; z >= 0; z -= 1) { const g = inv(x, y + z), i = Math.floor(g[0] / 8), j = Math.floor(g[1] / 8), bx = i * 8 + 1, by = j * 8 + 1;
+    if (g[0] < bx || g[1] < by) continue;
+    if ((isAir(i, j) !== null || isHar(i, j)) && !own(bx, by)?.o) { ship.n = negAt((i - j) / 2); tab = 'dagang'; panel(); openD(); return; }
+    if (isLM(i, j)) continue;
+    if (isWater(i, j) && !own(bx, by)?.o) continue;
+    const city = isCity(i, j), ci2 = j * 5 + i; let n = city && ci2 < 20 ? ci2 : S.pl.indexOf(own(bx, by));
+    const h = city ? BHT[ci2] : n >= 0 && S.pl[n].o ? 8 : VH[kind(i, j)];
+    if (z > h) continue;
+    if (n < 0) n = S.pl.push({ o: false, co: null, x: bx, y: by }) - 1;
+    sel = n; tab = 'plot'; panel(); openD(); return; }
+}
+
+// ===== PARLEMEN, NASA, ROKET =====
+LM.push({ id: 'dpr', n: 'Gedung Parlemen', x: -31, y: 9, c: '#e8e4d4', h: 14 }, { id: 'nasa', n: 'Pusat Antariksa NASA', x: 73, y: -31, c: '#cfd6dd', h: 24 });
+LM.push({ id: 'nuklir', n: 'Reaktor Nuklir', x: -31, y: -31, c: '#d7d9d4', h: 18 });
+ACT.nuklir = [['⚡ Jual listrik (+800 💵)', 90, 0, () => S.money += 800], ['☢️ Jual semua stok uranium (+25%)', 60, 0, () => S.pl.forEach(x => { if (x.co && x.co.p === 'uran') S.money += Math.round(sellCo(x.co) * .25); })]];
+INC.push(['☢️ Alarm kebocoran di Reaktor Nuklir!', 8, .14, ['uran', 'gandum'], .3, '#ffd23f', ['Evakuasi!', 'Pakai masker!', 'Jauhi reaktor!']]);
+[['google','Google',9,-15,'#4285f4',16],['fb','Facebook',25,-15,'#1877f2',14],['tw','Twitter (X)',41,-15,'#2b2f36',18],['yt','YouTube',49,-31,'#e62117',11],['amazon','Amazon',-15,9,'#e8912d',9],['apple','Apple',-15,25,'#c7c9cc',12],['tesla','Tesla',-15,41,'#b3202a',8],['univ','Universitas',49,25,'#c98b6a',10]].forEach(a => LM.push({ id: a[0], n: a[1], x: a[2], y: a[3], c: a[4], h: a[5] }));
+const say = m => { S.news.unshift(m); S.news.length = Math.min(6, S.news.length); };
+const bonus = (ids, r) => () => { let g = 0; S.pl.forEach(x => { if (x.co && (!ids || ids.includes(x.co.p))) { const v = sellCo(x.co), b = Math.round(v * r); S.money += b; g += v + b; } }); say(g ? `💰 Terjual ${fmt(g)} 💵` : 'Stok yang dicari belum ada.'); };
+Object.assign(ACT, {
+  google: [['Pasang iklan: semua harga naik (1000 💵)', 90, 1000, () => { PR.forEach(q => S.sh[q.id] += .15); say('🔎 Iklan tayang, semua barang laris!'); }], ['Riset pasar (gratis)', 20, 0, () => { const q = [...PR].sort((a, b) => price(b) / b.b - price(a) / a.b)[0]; say(`🔎 Paling untung dijual sekarang: ${q.n}`); }]],
+  fb: [['Promosi viral 1 barang (500 💵)', 60, 500, () => { const q = pk(PR); S.sh[q.id] += .5; say(`👍 ${q.n} viral, harganya melonjak!`); }]],
+  tw: [['Lempar tren (300 💵, untung-untungan)', 45, 300, () => { const g = Math.random() < .5 ? Math.round(rnd(600, 1200)) : 0; S.money += g; say(g ? `🐦 Trending! Dapat ${g} 💵` : '🐦 Sepi, gak ada yang peduli.'); }]],
+  yt: [['Unggah video kota', 60, 0, () => { const g = Math.round(rnd(150, 500)); S.money += g; say(`▶️ Video ditonton, dapat ${g} 💵`); }]],
+  amazon: [['Kirim semua stok (+15%)', 90, 0, bonus(null, .15)]],
+  apple: [['Jual elektronik & HP (+30%)', 60, 0, bonus(['hp', 'laptop', 'layar', 'elek'], .3)]],
+  tesla: [['Jual baterai & mobil (+30%)', 60, 0, bonus(['batre', 'mobil'], .3)]],
+  univ: [['Latih pekerja: produksi 2 menit instan (2000 💵)', 180, 2000, () => { step(120); say('🎓 Pekerja makin jago, stok bertambah!'); }]] });
+const INFO = { istana: 'Modal, atur inflasi, redakan insiden', pasar: 'Harga dan jual barang', bank: 'Tukar Uang, Gold, Diamond', pabrik: 'Kerja shift dapat uang', port: 'Ekspor semua stok +20%', toko: 'Item eksklusif pakai Diamond', dpr: 'Sahkan UU subsidi atau pajak', nasa: 'Luncurkan roket cari Gold', nuklir: 'Jual listrik dan uranium', google: 'Iklan dan riset pasar', fb: 'Bikin 1 barang viral', tw: 'Tren untung-untungan', yt: 'Uang dari video', amazon: 'Kirim semua stok +15%', apple: 'Elektronik & HP +30%', tesla: 'Baterai & mobil +30%', univ: 'Percepat produksi' };
+let rk = null;
+ACT.dpr = [['Sahkan UU Subsidi (2000 💵)', 90, 2000, () => PR.forEach(q => S.sh[q.id] -= .15)], ['Sahkan pajak baru (+1500 💵, bisa didemo)', 120, 0, () => { S.money += 1500; startInc(0); }]];
+ACT.nasa = [['🚀 Luncurkan roket (5000 💵)', 60, 5000, () => { rk = { t0: performance.now() }; goTo(73, -31); zoom(2.5 / Z); goTo(73, -31); al.hidden = true; lmNow = null; }]];
+function space(it, t) {
+  it.push({ d: 1e8, f: () => fleet(t) });
+  it.push({ d: 2.9e9, f: () => takeoff(t) });
+  it.push({ d: 2.5e9, f: borders });
+  it.push({ d: 3e9, f: () => sky(t) });
+  it.push({ d: 1.5e9, f: () => drawDis(t) });
+  if (mark && t - mark.t < 4000) { const m = mark; it.push({ d: 2e9, f: () => { const q = P(m.x + 3.5, m.y + 3.5, 26 + Math.sin(t / 150) * 3); poly([[q[0] - 4, q[1] - 6], [q[0] + 4, q[1] - 6], [q[0], q[1]]], '#ff3b30', '#fff'); } }); }
+  const m = LM.find(q => q.id === 'nasa'), age = rk ? (t - rk.t0) / 1000 : 0;
+  if (rk && age > 9) { rk = null; const g = 8 + Math.random() * 13 | 0, d = Math.random() < .15 ? 1 : 0; S.gold += g; S.dia += d; S.news.unshift(`🛰️ Roket kembali! Bawa ${g} 🪙${d ? ' dan 1 💎' : ''}`); save(); }
+  it.push({ d: 1e9, f: () => { const z = age > 2 ? (age - 2) ** 2 * 6 : 0, x = m.x + 6, y = m.y + 6;
+    box(x - .2, y - .2, 1.4, 1.4, 1, '#666'); box(x + .2, y + .2, .6, .6, 18, '#f4f4f4', 1 + z); box(x + .25, y + .25, .5, .5, 3, '#d62828', 19 + z); box(x, y + .4, 1, .2, 5, '#d62828', 1 + z);
+    if (rk) for (let k = 0; k < 30; k++) { const q = (t / 500 + hash(k)) % 1, a = P(x + .5, y + .5, Math.max(0, 1 + z - q * 25)); ci(a[0] + (hash(k + 2) - .5) * q * 14, a[1], 1 + q * 3, q < .25 ? '#ffb000' : `rgba(230,230,230,${1 - q})`); } } });
+}
+const posPetak = i => i < 20 ? { x: bb(i).bx, y: bb(i).by } : { x: S.pl[i].x, y: S.pl[i].y };
+function teleport() {
+  const row = (a, b, id) => `<div class="kv"><span><b>${a}</b><br><span class="note">${b}</span></span><button class="b" data-x="${id}">Ke sana</button></div>`;
+  const mine = S.pl.map((p, i) => ({ p, i })).filter(q => q.p.o).map(({ p, i }) => row(p.co ? `Toko ${PM[p.co.p].n} Lv${p.co.lvl}` : 'Tanah kosong', p.co ? `Stok ${p.co.stock} / ${cap(p.co)}` : 'Belum dibangun', 'p:' + i)).join('');
+  lmNow = null; al.hidden = false;
+  al.scrollTop = 0; al.innerHTML = `<button class="b o" data-x="c">Tutup</button><h3>TOKO SAYA</h3>${mine}<h3 style="margin-top:14px">GEDUNG</h3>${LM.map(m => row(m.n, INFO[m.id], 'f:' + m.id)).join('')}<h3 style="margin-top:14px">NEGARA</h3><div class="xrow"><select id="ng" aria-label="Pilih negara">${NEG.map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select><button class="b" data-x="neg">Kota</button><button class="b" data-x="air">✈️ Bandara</button><button class="b" data-x="har">⚓ Pelabuhan</button></div><h3 style="margin-top:14px">KOORDINAT</h3><input id="tx" type="number" placeholder="X (km, -650 s/d 550)"><input id="ty" type="number" placeholder="Y (km, ±100)"><button class="b" data-x="tp">Terbang</button>`;
+}
+// ===== SAHAM TOKO & KRIPTO =====
+const SHM = [['google','Google',60000],['apple','Apple',55000],['amazon','Amazon',48000],['fb','Facebook',36000],['tesla','Tesla',40000],['yt','YouTube',30000],['tw','Twitter (X)',20000],['pasar','Pasar Raya',12000],['toko','Mall Eksklusif',18000],['port','Pelabuhan',25000]];
+const KRP = [['btc','Bitcoin',20000,.07],['eth','Ethereum',3000,.08],['doge','Dogecoin',20,.16],['gaw','GawCoin',100,.22]];
+function initInv() { if (!S.st) S.st = {}; if (!S.cr) S.cr = {}; SHM.forEach(([id, , v]) => S.st[id] = S.st[id] || { p: v, h: [v], own: 0 }); KRP.forEach(([id, , v]) => S.cr[id] = S.cr[id] || { p: v, h: [v], n: 0 }); }
+const move = (o, base, vol) => { o.p = Math.max(base * .2, Math.min(base * 5, o.p * (1 + rnd(-vol, vol) + (base - o.p) / base * .01))); o.h.push(o.p); if (o.h.length > 30) o.h.shift(); };
+let tick = 0;
+setInterval(() => { if (!S) return; initInv(); SHM.forEach(([id, , v]) => move(S.st[id], v, .025)); KRP.forEach(([id, , v, vol]) => move(S.cr[id], v, vol));
+  if (++tick % 10 === 0) { const d = Math.round(SHM.reduce((a, [id]) => a + S.st[id].p * S.st[id].own / 100 * .005, 0)); if (d) { S.money += d; S.news.unshift(`💹 Dividen saham masuk: ${fmt(d)} 💵`); S.news.length = Math.min(6, S.news.length); } } }, 3000);
+const panel0 = panel;
+panel = () => { panel0(); if (tab !== 'invest' || !S) return; initInv();
+  const b = (v, t, off) => `<button class="b" data-v="${v}" ${off ? 'disabled' : ''}>${t}</button>`;
+  const card = (n, o, info, btn) => `<div class="kv"><span><b>${n}</b><br><span class="note">${info}</span></span><span>${spark(o.h, 80, 22)}<br>${chg(o.h)}</span></div><div>${btn}</div>`;
+  $('#pn').innerHTML = `<h3>SAHAM TOKO</h3><p class="note">Beli kepemilikan per persen. Dividen 0,5% dari nilai sahammu tiap 30 detik. Biaya jual 2%.</p>` + SHM.map(([id, n]) => { const o = S.st[id], c = Math.ceil(o.p / 100); return card(n, o, `1% = ${fmt(c)} 💵 · punyamu ${o.own}%`, b('s:' + id + ':1', 'Beli 1%', S.money < c || o.own > 99) + b('s:' + id + ':10', 'Beli 10%', S.money < c * 10 || o.own > 90) + b('j:' + id, 'Jual semua', !o.own)); }).join('') +
+    `<h3 style="margin-top:16px">KRIPTO</h3><p class="note">Harga sangat liar, bisa untung atau rugi besar. Biaya jual 2%.</p>` + KRP.map(([id, n]) => { const o = S.cr[id]; return card(n, o, `${fmt(Math.round(o.p))} 💵 · nilai punyamu ${fmt(Math.floor(o.n * o.p))} 💵`, b('k:' + id + ':500', 'Beli 500 💵', S.money < 500) + b('k:' + id + ':5000', 'Beli 5.000 💵', S.money < 5000) + b('q:' + id, 'Jual semua', !o.n)); }).join(''); };
+$('#pn').addEventListener('click', e => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; const [a, id, q] = v.split(':');
+  if (a === 's') { const o = S.st[id], c = Math.ceil(o.p / 100) * +q; if (S.money >= c && o.own + +q <= 100) { S.money -= c; o.own += +q; } }
+  if (a === 'j') { const o = S.st[id]; S.money += Math.floor(o.p * o.own / 100 * .98); o.own = 0; }
+  if (a === 'k' && S.money >= +q) { S.money -= +q; S.cr[id].n += +q / S.cr[id].p; }
+  if (a === 'q') { const o = S.cr[id]; S.money += Math.floor(o.n * o.p * .98); o.n = 0; }
+  save(); panel(); });
+// ===== WARGA, PEMBANGUNAN, BENCANA, DAMKAR =====
+function log(m) { S.log = S.log || []; S.log.unshift(m); S.log.length = Math.min(25, S.log.length); }
+function build(p, h) {
+  const col = ['#d9c9a8', '#e6dcc3', '#8fb3d4', '#e9a178'][h % 4];
+  for (let n = 0; n < 4; n++) { const x = 1.6 + (n % 2) * 3.3, y = 1.6 + (n >> 1) * 3.3;
+    if (p < .15) { tile(x, y, 2.4, 2.4, '#8a6a43'); box(x + .5, y + .5, .8, .8, p * 12, '#a98556'); continue; }
+    box(x, y, 2.4, 2.4, .8, '#9a9a94'); if (p < .3) continue;
+    const z = Math.min(1, (p - .3) / .5) * 5; box(x + .1, y + .1, 2.2, 2.2, z, p < .8 ? '#b5734f' : col, .8);
+    if (p < .8) for (const [a, b] of [[0, 2.3], [2.3, 2.3], [2.3, 0]]) box(x + a, y + b, .1, .1, z + 2.5, '#6b4a2c');
+    else gable(x, y, 2.4, 2.4, 3 * Math.min(1, (p - .8) / .2), 3, col, '#b0413e'); }
+  if (p < .15) { box(4, 4.2, 1.4, .9, 1.3, '#f4c430'); box(5.4, 4.4, 1, .25, .4, '#f4c430', 1.6); }
+  box(7.2, 1.3, .25, .25, 15, '#f4c430'); box(4, 1.3, 3.4, .2, .6, '#f4c430', 15); box(4.3 + Math.sin(performance.now() / 900) * .3, 1.3, .1, .1, 4, '#333', 11);
+  const q = P(4.5, 4.5, 11); fr(q[0] - 9, q[1] - 3, 18, 5, '#2a1d15', 1.5); cx.fillStyle = '#ffe17a'; cx.font = '800 3px Nunito,sans-serif'; cx.textAlign = 'center';
+  cx.fillText(`${p < .15 ? 'Gali' : p < .3 ? 'Fondasi' : p < .8 ? 'Dinding' : 'Atap'} ${Math.min(99, p * 100 | 0)}%`, q[0], q[1] + .6);
+}
+LM.push({ id: 'damkar', n: 'Pemadam Kebakaran', x: 9, y: -31, c: '#d62828', h: 9 });
+INFO.damkar = 'Jaga kota dari kebakaran';
+ACT.damkar = [['Tambah armada mobil damkar (3000 💵)', 5, 3000, () => { S.armada = (S.armada || 1) + 1; log(`🚒 Armada damkar sekarang ${S.armada} mobil.`); }]];
+let dis = null, disT = 20;
+const DN = { api: '🔥 Gedung kebakaran!', runtuh: '🏚️ Gedung runtuh!', banjir: '🌊 Banjir melanda!', gempa: '🌍 Gempa bumi!', pesta: '🎉 Festival warga!' };
+const ruin = (i, j) => { S.ruin = S.ruin || {}; S.ruin[i + ',' + j] = S.dev || 0; };
+function startDis(type, at) {
+  const g = inv(camX + cv.clientWidth / Z / 2, camY + cv.clientHeight / Z / 2), ci0 = Math.floor(g[0] / 8), cj = Math.floor(g[1] / 8), ok = [];
+  for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) { const i = ci0 + a, j = cj + b; if (!isCity(i, j) && !isLM(i, j) && !own(i * 8 + 1, j * 8 + 1)?.o && [2, 3, 4, 9, 10, 11, 15].includes(kind(i, j))) ok.push([i, j]); }
+  if (!at && !ok.length) return; const [i, j] = at || pk(ok); type = type || pk(['api', 'api', 'api', 'runtuh', 'banjir', 'gempa', 'pesta']);
+  dis = { type, i, j, t: 0, help: 0 }; log(`${DN[type]} (${i} km, ${j} km)`);
+  if (type === 'runtuh') ruin(i, j);
+  if (type === 'gempa') { ruin(i, j); pk([[1, 0], [0, 1]]) && ok.slice(0, 2).forEach(q => ruin(...q)); }
+  if (type === 'banjir') { S.sh.gandum += .25; S.sh.batu += .15; }
+  if (al.hidden) { al.innerHTML = `<b>${DN[type]}</b><br><button class="b o" data-x="ev">Lihat lokasi</button>${type === 'api' ? '<button class="b" data-x="help">🚒 Bantu padamkan (200 💵)</button>' : ''}<button class="b" data-x="c">Tutup</button>`; al.hidden = false; }
+}
+al.addEventListener('click', e => { const x = e.target.dataset.x; if (x === 'ev' && dis) goTo(dis.i * 8 + 1, dis.j * 8 + 1);
+  if (x === 'help' && dis && !dis.help && S.money >= 200) { S.money -= 200; dis.help = 1; e.target.disabled = true; } });
+const need = () => 8 + 24 / ((S.armada || 1) + dis.help);
+setInterval(() => { if (!S) return;
+  if (!dis) { if (--disT <= 0) { disT = rnd(35, 60); startDis(); } return; }
+  dis.t += .5; let end = '';
+  if (dis.type === 'api') { if (dis.t >= need() && need() <= 28) end = '✅ Kebakaran berhasil dipadamkan.'; else if (dis.t >= 28) { ruin(dis.i, dis.j); end = '❌ Gedung hangus. Warga akan membangun ulang. Tambah armada damkar!'; } }
+  else if (dis.t >= 20) end = dis.type === 'pesta' ? '🎉 Festival selesai, warga senang.' : '🧹 Keadaan aman, warga mulai memperbaiki.';
+  if (end) { log(end); dis = null; if (al.querySelector('[data-x=ev]')) al.hidden = true; } }, 500);
+function drawDis(t) {
+  if (!dis) return; const { type, i, j } = dis; cx.save(); cx.translate((i - j) * 31.2, (i + j) * 15.6);
+  const man = (x, y, c, n) => human({ skin: SK[n % 5], hair: HAIR[n % 6], shirt: c, pants: '#222', ph: t / 90 + n, mv: 1, hat: 1 }, ...P(x, y));
+  if (type === 'api') { for (let k = 0; k < 60; k++) { const q = (t / 900 + hash(k)) % 1, a = P(2 + hash(k + 1) * 5, 2 + hash(k + 2) * 5, 6 + q * 22); ci(a[0], a[1], 1 + q * 3, q < .4 ? (k % 2 ? '#ff6a1f' : '#ffc21f') : `rgba(50,50,50,${1 - q})`); }
+    for (let n = 0; n < Math.min(5, (S.armada || 1) + dis.help); n++) { const go = Math.min(1, dis.t / 8), x = -24 + 26 * go - n * (go < 1 ? 3 : -1.6), y = 8.6 + n * .15;
+      box(x, y, 2.4, 1, 2, '#d62828'); box(x + 1.7, y + .1, .7, .8, .8, '#e8f4ff', 2); box(x + .2, y + .35, 1.4, .3, .4, '#ddd', 2); const l = P(x + 2, y + .5, 3.5); ci(l[0], l[1], .9, (t / 200 | 0) % 2 ? '#2b7fff' : '#ff3b30');
+      if (go >= 1) { man(x + .5, 8, '#f4c430', n); for (let k = 0; k < 16; k++) { const q = (t / 600 + k / 16) % 1, a = P(x + .5 + (4.5 - x) * q, 8 - 3.5 * q, 4 + Math.sin(q * 3.14) * 12); ci(a[0], a[1], .8, '#7fd0ff'); } } } }
+  if (type === 'banjir') { for (let a = -8; a <= 8; a += 8) for (let b = -8; b <= 8; b += 8) tile(a, b, 8, 8, `rgba(60,130,200,${.5 + Math.sin(t / 400 + a) * .08})`); for (let n = 0; n < 3; n++) { const x = -5 + ((t / 500 + n * 5) % 18); box(x, 2 + n * 3, 1.4, .6, .8, '#e07a3f'); man(x + .7, 2.3 + n * 3, '#ffd23f', n); } }
+  if (type === 'runtuh' || type === 'gempa') { for (let k = 0; k < 30; k++) { const q = (t / 1400 + hash(k)) % 1, a = P(1.5 + hash(k + 3) * 6, 1.5 + hash(k + 4) * 6, q * 9); ci(a[0], a[1], 2 + q * 4, `rgba(160,140,115,${.7 * (1 - q)})`); } for (let n = 0; n < 8; n++) man(1 + (t / 700 + n * 2) % 7, n % 2 ? 8.4 : .4, '#f4f4f4', n); }
+  if (type === 'pesta') { for (let n = 0; n < 24; n++) man(1.5 + (n % 6) * 1.1, 1.5 + (n / 6 | 0) * 1.6 + Math.sin(t / 200 + n) * .3, ['#e63946', '#ffd23f', '#4cc9f0'][n % 3], n); for (let k = 0; k < 40; k++) { const q = (t / 1800 + hash(k)) % 1, a = P(1 + hash(k + 1) * 6, 1 + hash(k + 2) * 6, 22 * (1 - q)); fr(a[0], a[1], 1, 1, ['#ff3b30', '#ffd23f', '#7be07b', '#9b5de5'][k % 4]); } }
+  cx.restore();
+}
+const panel1 = panel;
+panel = () => { panel1(); if (tab !== 'warga' || !S) return; const kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+  $('#pn').innerHTML = `<h3>PERKEMBANGAN WARGA</h3>` + kv('👥 Penduduk', fmt(1200 + (S.dev || 0) * 7)) + kv('🏗️ Bangunan baru', Math.floor((S.dev || 0) / 60)) + kv('🚒 Armada damkar', S.armada || 1) + kv('⚠️ Peristiwa saat ini', dis ? DN[dis.type] : 'Aman') + `<h3 style="margin-top:14px">CATATAN KOTA</h3>` + ((S.log || []).map(m => `<div class="kv"><span>${esc(m)}</span></div>`).join('') || '<p class="note">Belum ada kejadian.</p>'); };
+// ===== PANGKALAN MILITER & UDARA =====
+const soldier = (x, y, t, n) => human({ skin: SK[n % 5], hair: '#2f3d1f', shirt: '#5c7038', pants: '#3b4a26', ph: t / 110, mv: 1 }, ...P(x, y));
+function base(a, b, t) {
+  tile(1, 1, 7, 7, '#8a8f5c', '#8a8f5c'); for (let k = 0; k < 7; k++) { box(1.1 + k, 1.1, .25, .25, 2, '#4a5030'); box(1.1, 1.1 + k, .25, .25, 2, '#4a5030'); }
+  const r = a + b * 4;
+  if (a === 0 && b === 0) return;
+  if ([1, 6, 12].includes(r)) for (let k = 0; k < 3; k++) { const y = 1.8 + k * 2.1; gable(2, y, 5, 1.5, 4, 2, '#7c8456', '#46512c'); }
+  else if ([2, 9, 15].includes(r)) for (let k = 0; k < 4; k++) { const x = 2 + (k % 2) * 3, y = 2 + (k >> 1) * 3; box(x, y, 2, 1.3, 1.2, '#55663a'); box(x + .5, y + .2, 1, .9, 1, '#667a45', 1.2); box(x + 1.5, y + .55, 1.3, .2, .4, '#2f3820', 1.6); }
+  else if ([4, 7, 11].includes(r)) { tile(1, 3, 7, 3, '#4a4d52'); for (let k = 0; k < 6; k++) tile(1.3 + k * 1.1, 4.4, .6, .15, '#fff'); jet(...P(4.5, 4.2, 1.5), .5); }
+  else if (r === 3 || r === 14) { tile(2, 2, 5, 5, '#6b6f73'); const q = P(4.5, 4.5, 0); ci(q[0], q[1], 9, '#555a5e'); heli(q[0], q[1] - 3, t, .7); }
+  else if (r === 8) { box(3, 3, 3, 3, 6, '#9aa08a'); const q = P(4.5, 4.5, 14); cx.strokeStyle = '#dfe6e9'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(q[0] - Math.cos(t / 700) * 8, q[1] - 3); cx.lineTo(q[0] + Math.cos(t / 700) * 8, q[1] + 3); cx.stroke(); }
+  else for (let k = 0; k < 20; k++) { const m = (t / 700) % 2, x = 1.8 + (k % 5) * .9 + (m < 1 ? m : 2 - m) * 1.6; soldier(x, 2.2 + (k / 5 | 0) * 1.4, t, k); }
+  for (let k = 0; k < 2; k++) soldier(1.6 + ((t / 1200 + k * 3) % 6), 7.6, t, k);
+}
+function craft(x, y, sc, fn) { cx.save(); cx.translate(x, y); cx.scale(sc, sc); fn(); cx.restore(); }
+function art(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c; }
+const shape = (g, pts, f) => { g.fillStyle = f; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); };
+const flip = pts => pts.map(([x, y]) => [x, 64 - y]);
+const PLANE = art(96, 64, g => { const wing = [[56, 29], [36, 3], [29, 3], [40, 29]], tail = [[18, 30], [9, 19], [5, 19], [9, 30]];
+  for (const q of [wing, flip(wing)]) shape(g, q, '#b9c4cf'); for (const q of [tail, flip(tail)]) shape(g, q, '#c8d2dc');
+  for (const y of [16, 45]) { g.fillStyle = '#56616d'; g.fillRect(41, y, 11, 4); g.fillStyle = '#1f252c'; g.fillRect(50, y, 3, 4); }
+  shape(g, [[6, 30], [14, 28], [78, 27], [86, 29], [90, 32], [86, 35], [78, 37], [14, 36], [6, 34]], '#f7f9fb');
+  g.fillStyle = '#c3ccd6'; g.fillRect(14, 34, 66, 2); g.fillStyle = '#d63a3a'; g.fillRect(4, 31, 18, 2); g.fillStyle = '#2f6fb3'; for (let x = 24; x < 74; x += 3) g.fillRect(x, 29, 1, 2); g.fillStyle = '#1d2a3a'; g.fillRect(80, 29, 4, 6); });
+const FIGHT = art(96, 64, g => { const wing = [[52, 29], [30, 10], [22, 10], [28, 29]], tail = [[20, 29], [10, 19], [5, 19], [8, 29]];
+  for (const q of [wing, flip(wing), tail, flip(tail)]) shape(g, q, '#78848f'); shape(g, [[6, 29], [60, 28], [90, 32], [60, 36], [6, 35]], '#99a5b0'); g.fillStyle = '#56616d'; g.fillRect(6, 31, 50, 2); shape(g, [[58, 30], [70, 30], [74, 32], [70, 34], [58, 34]], '#27485f'); g.fillStyle = '#ff9a2b'; g.fillRect(1, 30, 5, 4); });
+const DARK = img => art(96, 64, g => { g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, 0, 96, 64); });
+const PSH = DARK(PLANE), FSH = DARK(FIGHT);
+function flyer(img, x, y, ang, w) { cx.save(); cx.imageSmoothingEnabled = false; cx.translate(x, y); cx.rotate(ang); cx.drawImage(img, -w / 2, -w / 3, w, w * 2 / 3); cx.restore(); }
+function jet(x, y, sc) { flyer(FIGHT, x, y, .46, 22 * sc); }
+function airliner(x, y) { flyer(PLANE, x, y, .46, 40); }
+// lintasan tetap di dunia: kamera digeser, pesawat tidak ikut
+function route(t, ang, lane, gap, speed, seed, fn) {
+  const c = Math.cos(ang), s = Math.sin(ang), W = cv.width / DPR / Z, H = cv.height / DPR / Z, pts = [[camX, camY], [camX + W, camY], [camX, camY + H], [camX + W, camY + H]];
+  const A = pts.map(p => p[0] * c + p[1] * s), B = pts.map(p => p[1] * c - p[0] * s), move = t / 1000 * speed;
+  for (let m = Math.floor((Math.min(...B) - 80) / lane); m <= (Math.max(...B) + 80) / lane; m++) { const off = hash(m * 7.3 + seed) * gap + move;
+    for (let n = Math.floor((Math.min(...A) - 80 - off) / gap); n <= (Math.max(...A) + 80 - off) / gap; n++) { const a = n * gap + off, b = m * lane + seed * 31; fn(a * c - b * s, a * s + b * c); } }
+}
+function sky(t) {
+  route(t, .4636, 520, 1700, 38, 1, (x, y) => { flyer(PSH, x + 14, y + 46, .4636, 36); flyer(PLANE, x, y, .4636, 36); });
+  route(t, -.4636, 900, 2600, 130, 5, (x, y) => { for (const [dx, dy] of [[0, 0], [-24, -2]]) { cx.strokeStyle = 'rgba(255,255,255,.4)'; cx.lineWidth = .8; cx.beginPath(); cx.moveTo(x + dx - 50, y + dy + 25); cx.lineTo(x + dx - 9, y + dy + 4.5); cx.stroke(); flyer(FSH, x + dx + 12, y + dy + 40, -.4636, 20); flyer(FIGHT, x + dx, y + dy, -.4636, 20); } });
+  const c = P(100, 24, 40); heli(c[0] + Math.cos(t / 2500) * 70, c[1] + Math.sin(t / 2500) * 30, t, .8);
+}
+function heli(x, y, t, sc) { craft(x, y, sc, () => { fr(-7, -4, 13, 8, '#4b5d33', 4); fr(-18, -2, 12, 2.4, '#4b5d33', 1); fr(2, -3, 4, 3.5, '#a8d8ff', 1.5); fr(-6, 5, 13, .8, '#222'); fr(-19, -5, 1.2, 8, '#222'); const w = Math.cos(t / 45) * 17; cx.strokeStyle = '#1b1b1b'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-1 - w, -6); cx.lineTo(-1 + w, -6); cx.stroke(); fr(-1.6, -6, 1.2, 3, '#222'); }); }
+LM.push({ id: 'tni', n: 'Markas Tentara', x: 89, y: 9, c: '#6f7d4c', h: 12 });
+INFO.tni = 'Pangkalan militer: jaga keamanan kota';
+ACT.tni = [['Kerahkan pasukan amankan insiden (1000 💵)', 30, 1000, () => { if (inc) inc.left = 0; log('🪖 Pasukan dikerahkan, kota aman.'); }]];
+// ===== NEGARA (tiap 5.000 km) =====
+const NEG = 'Aurelia,Borneva,Cendana,Drakonia,Eldoria,Samudra,Nusantara,Valoria,Zephyria,Arkadia,Lazuardi,Garuda Raya'.split(',');
+const negKm = n => (n - 6) * 100;
+const negAt = km => Math.max(0, Math.min(11, Math.round(km / 100) + 6));
+const flag = n => `hsl(${n * 137 % 360},70%,52%)`;
+const banner = document.createElement('div'); banner.id = 'neg'; banner.className = 'hb'; $('main').append(banner);
+function borders() {
+  const W = cv.width / DPR / Z;
+  const n = negAt((camX + W / 2 - 160) / KM), label = '🚩 ' + NEG[n]; if (banner.textContent !== label) { banner.textContent = label; banner.style.borderColor = flag(n); }
+}
+// ===== BANDARA, PELABUHAN, EKSPOR & IMPOR =====
+const airPos = n => ({ i: negKm(n) - 3, j: 10 - negKm(n) });
+function isAir(i, j) { const n = negAt((i - j) / 2), p = airPos(n), a = i - p.i; return j === p.j && a >= 0 && a < 4 ? a : null; }
+const port = n => { const d = negKm(n) * 2 + 8; let v = coast(d) - 1; if ((v + d) & 1) v--; return { i: (v + d) / 2, j: (v - d) / 2 }; };
+function isHar(i, j) { const p = port(negAt((i - j) / 2)); return p.i === i && p.j === j; }
+const sign = txt => { const q = P(4.5, 4.5, 20); cx.font = '800 4px Nunito,sans-serif'; cx.textAlign = 'center'; fr(q[0] - 18, q[1] - 5, 36, 7, '#2a1d15', 2); cx.fillStyle = '#ffe17a'; cx.fillText(txt, q[0], q[1]); };
+function airport(a) {
+  tile(0, 1, 8, 7, '#9aa08f', '#9aa08f');
+  if (a === 0) { box(1.5, 2, 5, 3, 6, '#e8edf0'); wins(1.5, 2, 5, 3, 6, 5, 0); box(6.6, 5.6, .9, .9, 16, '#cfd6dd'); box(6.3, 5.3, 1.5, 1.5, 3, '#3f80ba', 16); sign('✈️ Bandara'); }
+  else { tile(0, 3, 8, 3, '#3d4046', '#3d4046'); for (let k = 0; k < 6; k++) tile(.4 + k * 1.35, 4.4, .7, .18, '#fff'); for (let k = 0; k < 8; k++) { box(k + .3, 2.8, .15, .15, .5, '#ffd23f'); box(k + .3, 6.1, .15, .15, .5, '#ffd23f'); } }
+}
+function harbor(t, i, j) {
+  tile(0, 0, 8, 8, '#b7b2a4', '#b7b2a4');
+  for (let k = 0; k < 9; k++) box(1.2 + (k % 3) * 1.6, 4.4 + (k / 3 | 0) * 1.1, 1.3, .8, 1.5 + (k % 2) * 1.5, ['#e63946', '#4cc9f0', '#f4c430', '#58b368'][k % 4]);
+  box(6.3, 2, .4, .4, 16, '#f4c430'); box(3.5, 2, 3.2, .3, .7, '#f4c430', 16); box(3.8, 2, .1, .1, 6, '#333', 10 + Math.sin(t / 800) * 2);
+  const w = [[1, 0], [0, 1], [-1, 0], [0, -1]].find(([a, b]) => isWater(i + a, j + b));
+  if (w) { const m = Math.sin(t / 3000) * 1.5, x = 2 + w[0] * 8 + (w[0] ? 0 : m), y = 3 + w[1] * 8 + (w[1] ? 0 : m); box(x, y, 4.5, 2, 2, '#8d2f2f'); for (let k = 0; k < 3; k++) box(x + .3 + k, y + .4, .8, 1.2, 1.4, ['#4cc9f0', '#f4c430', '#58b368'][k], 2); box(x + 3.5, y + .4, .8, 1.2, 4, '#f4f4f4', 2); }
+  sign('⚓ Pelabuhan');
+}
+function box2(x, y) { fr(x - 1, y - 14, 2, 14, '#ddd'); fr(x + 1, y - 14, 8, 5, '#ff3b30'); }
+function takeoff(t) {
+  const n = negAt((camX + cv.width / DPR / Z / 2 - 160) / KM), a = airPos(n), s = (t / 1000 % 14) / 9; if (s > 1) return;
+  const q = P(a.i * 8 + 8 + s * 30, a.j * 8 + 4.5, s > .4 ? (s - .4) ** 2 * 220 : 1); airliner(q[0], q[1]);
+}
+const ship = { n: 7, p: 'gandum', via: 'laut' };
+const rate = (n, id) => { const c = (n * 7 + 1) % PR.length, w = (n * 7 + 6) % PR.length, k = PR.findIndex(p => p.id === id); return k === c ? .7 : k === w ? 1.35 : .92 + hash(n * 13 + k) * .16; };
+const VIA = { laut: { n: '⚓ Laut', f: .05, s: 30 }, udara: { n: '✈️ Udara', f: .12, s: 10 } };
+const stok = id => (S.gd?.[id] || 0) + S.pl.reduce((a, x) => a + (x.co?.p === id ? x.co.stock : 0), 0);
+const buyCost = () => Math.ceil(price(PM[ship.p]) * rate(ship.n, ship.p) * (1 + VIA[ship.via].f) * 10);
+function trade(kind) {
+  S.gd = S.gd || {}; S.kirim = S.kirim || []; const v = VIA[ship.via], p = PM[ship.p];
+  if (S.kirim.length >= 3) return;
+  if (kind === 'imp') { const c = buyCost(); if (S.money < c) return; S.money -= c; S.sh[p.id] += .05; S.kirim.push({ t: Date.now() + v.s * 1000, id: p.id, q: 10 }); log(`📦 Impor 10 ${p.n} dari ${NEG[ship.n]} dikirim.`); }
+  else { const q = stok(p.id); if (!q) return; const uang = Math.floor(q * price(p) * rate(ship.n, p.id) * (1 - v.f)); S.pl.forEach(x => { if (x.co?.p === p.id) x.co.stock = 0; }); S.gd[p.id] = 0; S.sat[p.id] = Math.min(.5, S.sat[p.id] + q * .006); S.kirim.push({ t: Date.now() + v.s * 1000, uang }); log(`🚢 Ekspor ${q} ${p.n} ke ${NEG[ship.n]}, nilai ${fmt(uang)} 💵.`); }
+}
+setInterval(() => { if (!S?.kirim?.length) return; S.kirim = S.kirim.filter(k => { if (Date.now() < k.t) return true; if (k.uang) { S.money += k.uang; log(`✅ Ekspor sampai, masuk ${fmt(k.uang)} 💵.`); } else { S.gd[k.id] = (S.gd[k.id] || 0) + k.q; log(`✅ Impor ${PM[k.id].n} masuk gudang.`); } return false; }); save(); }, 1000);
+const panel2 = panel;
+panel = () => { if (tab === 'dagang' && $('#pn').contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return; panel2(); if (tab !== 'dagang' || !S) return;
+  const opt = (list, cur) => list.map(([v, n]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${n}</option>`).join('');
+  const p = PM[ship.p], r = rate(ship.n, ship.p), q = stok(ship.p), v = VIA[ship.via], cheap = PR[(ship.n * 7 + 1) % PR.length].n, want = PR[(ship.n * 7 + 6) % PR.length].n;
+  $('#pn').innerHTML = `<h3>EKSPOR & IMPOR</h3><div class="xrow"><select data-s="n" aria-label="Negara">${opt(NEG.map((n, i) => [i, n]), ship.n)}</select></div><p class="note">${NEG[ship.n]} jual murah <b>${cheap}</b> dan cari <b>${want}</b>.</p><div class="xrow"><select data-s="p" aria-label="Barang">${opt(PR.map(x => [x.id, x.n]), ship.p)}</select><select data-s="via" aria-label="Jalur">${opt(Object.entries(VIA).map(([k, x]) => [k, x.n]), ship.via)}</select></div>
+    <div class="kv"><span>Harga di sana</span><b>${fmt(Math.round(price(p) * r))} 💵 (${Math.round((r - 1) * 100)}%)</b></div><div class="kv"><span>Stok kamu</span><b>${q}</b></div><div class="kv"><span>Ongkir / waktu</span><b>${v.f * 100}% / ${v.s} detik</b></div><div class="kv"><span>Dalam perjalanan</span><b>${(S.kirim || []).length} / 3</b></div>
+    <button class="b" data-g="exp" ${q ? '' : 'disabled'}>Ekspor semua (${fmt(Math.floor(q * price(p) * r * (1 - v.f)))} 💵)</button><button class="b o" data-g="imp" ${S.money < buyCost() ? 'disabled' : ''}>Impor 10 (${fmt(buyCost())} 💵)</button>`; };
+$('#pn').addEventListener('change', e => { const k = e.target.dataset.s; if (!k) return; ship[k] = k === 'n' ? +e.target.value : e.target.value; e.target.blur(); panel(); });
+$('#pn').addEventListener('click', e => { const g = e.target.closest('[data-g]')?.dataset.g; if (!g) return; trade(g); save(); panel(); });
+// ===== TEMBOK PERBATASAN =====
+function wall(t, i, j) {
+  const gate = mod(i + j, 12) === 0;
+  for (let k = 0; k < 10; k++) { const a = k * .8; if (gate && k > 2 && k < 7) continue; box(a, a, .85, .85, 5.5, k % 2 ? '#9b9a92' : '#aeada4'); box(a + .15, a + .15, .45, .45, 1, '#77766f', 5.5); }
+  if (gate) { box(2, 2, .9, .9, 11, '#6f6e68'); box(5.8, 5.8, .9, .9, 11, '#6f6e68'); box(3.6, 3.6, .15, .15, 3, '#e63946', (Math.sin(t / 900) + 1) * 2); sign('🛂 ' + NEG[negAt((i - j) / 2 - 1)] + ' | ' + NEG[negAt((i - j) / 2 + 1)]); }
+  else if (mod(i + j, 4) === 2) { box(3.4, 3.4, 1.5, 1.5, 12, '#85847c'); box(3.2, 3.2, 1.9, 1.9, 2.5, '#5c7038', 12); const f = P(4.2, 4.2, 20); fr(f[0], f[1], .6, 6, '#eee'); fr(f[0] + .6, f[1], 6, 3.5, flag(negAt((i - j) / 2 + 1))); }
+  for (let k = 0; k < 2; k++) { const u = 1 + Math.abs((t / 1400 + k * 3 + i) % 10 - 5); soldier(u + 1.6, u - .2, t, k); soldier(u - .2, u + 1.6, t, k + 2); }
+}
+// ===== MATA UANG & FOREX =====
+const MU = [['AUR', 'Aure', 1.2], ['BRN', 'Borni', .8], ['CDN', 'Dinar Cendana', 3], ['DRK', 'Drake', 2], ['ELD', 'Eld', .5], ['SMD', 'Mutiara', 1.5], ['NSA', 'Rupiah Nusa', .1], ['VAL', 'Valo', 1], ['ZPH', 'Zeph', 2.4], ['ARK', 'Arka', .3], ['LZD', 'Lazu', 4], ['GRD', 'Garu', .6]];
+const FX = { from: 'money', to: 'NSA', amt: 1000 };
+function fxInit() { S.fx = S.fx || {}; S.kurs = S.kurs || {}; MU.forEach(([c, , v]) => S.kurs[c] = S.kurs[c] || { p: v, h: [v] }); }
+const rateOf = c => c === 'money' ? 1 : S.kurs[c].p, bal = c => c === 'money' ? S.money : Math.floor((S.fx[c] || 0) * 100) / 100;
+const fxOut = () => FX.amt * rateOf(FX.from) / rateOf(FX.to) * .99;
+setInterval(() => { if (!S) return; fxInit(); MU.forEach(([c, , v]) => move(S.kurs[c], v, .02)); }, 4000);
+const panel3 = panel;
+panel = () => { if (tab === 'forex' && ['SELECT', 'INPUT'].includes(document.activeElement?.tagName)) return; panel3(); if (tab !== 'forex' || !S) return; fxInit();
+  const opts = cur => [['money', '💵 Dolar Dunia'], ...MU.map(([c, n]) => [c, c + ' · ' + n])].map(([v, n]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${n}</option>`).join('');
+  $('#pn').innerHTML = `<h3>FOREX</h3><div class="xrow"><select data-f="from" aria-label="Dari">${opts(FX.from)}</select><b>→</b><select data-f="to" aria-label="Ke">${opts(FX.to)}</select></div><input data-f="amt" type="number" min="0" value="${FX.amt}" aria-label="Jumlah">
+    <div class="kv"><span>Saldo</span><b>${fmt(bal(FX.from))}</b></div><div class="kv"><span>Dapat (biaya 1%)</span><b>${fxOut().toFixed(2)}</b></div><button class="b" data-fx="1">Tukar</button><button class="b o" data-fx="all">Pakai semua saldo</button>
+    <h3 style="margin-top:14px">KURS (nilai 1 unit dalam 💵)</h3>` + MU.map(([c, n], i) => { const o = S.kurs[c]; return `<div class="kv"><span><b>${c}</b> ${n}<br><span class="note">${NEG[i]} · punyamu ${fmt(bal(c))}</span></span><span>${spark(o.h, 70, 20)}<br>${o.p.toFixed(3)} ${chg(o.h)}</span></div>`; }).join(''); };
+$('#pn').addEventListener('change', e => { const k = e.target.dataset.f; if (!k) return; FX[k] = k === 'amt' ? Math.max(0, +e.target.value || 0) : e.target.value; e.target.blur(); panel(); });
+$('#pn').addEventListener('click', e => { const a = e.target.closest('[data-fx]')?.dataset.fx; if (!a) return; if (a === 'all') FX.amt = bal(FX.from);
+  else if (FX.from !== FX.to && FX.amt > 0 && FX.amt <= bal(FX.from)) { const got = fxOut(); const put = (c, v) => c === 'money' ? S.money = Math.round(S.money + v) : S.fx[c] = (S.fx[c] || 0) + v; put(FX.from, -FX.amt); put(FX.to, got); save(); }
+  panel(); });
+// ===== SAMUDRA, PANTAI, KAPAL =====
+function water(i, j, Y, X, t) {
+  const sea = isSea(i, j);
+  cx.save(); cx.translate(X, Y);
+  let col = `hsl(198,62%,48%)`; if (sea) { const g0 = 50 + 17 * 15.6 - Y; col = cx.createLinearGradient(0, g0, 0, g0 + 24 * 15.6); col.addColorStop(0, "#43bcd6"); col.addColorStop(.45, "#2891c4"); col.addColorStop(1, "#17507d"); } tile(-.05, -.05, 8.1, 8.1, col, col);
+  for (let k = 0; k < 5; k++) { const h = hash(i * 9.1 + j * 3.7 + k), w = Math.sin(t / 700 + h * 20); if (w < 0) continue; const a = P(1 + h * 6, 1 + hash(h * 50) * 6); cx.strokeStyle = `rgba(215,245,255,${w * .55})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(a[0] - 3, a[1]); cx.quadraticCurveTo(a[0], a[1] - 1.6, a[0] + 3, a[1]); cx.stroke(); }
+  const surf = .25 + Math.sin(t / 800 + i + j) * .18;
+  for (const [a, b, sx, sy, w, d, fx, fy, fw, fd] of [[-1, 0, 0, 0, 1.1, 8, 1.1, 0, surf, 8], [1, 0, 6.9, 0, 1.1, 8, 6.9 - surf, 0, surf, 8], [0, -1, 0, 0, 8, 1.1, 0, 1.1, 8, surf], [0, 1, 0, 6.9, 8, 1.1, 0, 6.9 - surf, 8, surf]])
+    if (!isWater(i + a, j + b)) { tile(sx, sy, w, d, '#e9d59c'); tile(fx, fy, fw, fd, 'rgba(255,255,255,.75)'); }
+  cx.restore();
+}
+function vessel(x, y, type, dir, t) {
+  cx.save(); cx.translate(x, y + Math.sin(t / 600 + x / 40) * .8); cx.scale(dir, 1);
+  for (let k = 0; k < 14; k++) { const u = (k + t / 160 % 1); fr(-22 - u * 5, 1 + Math.sin(k * 2.1) * u * .5, 4, .9, `rgba(255,255,255,${.6 * (1 - u / 15)})`); }
+  if (type === 2) { poly([[-9, -1], [11, -1], [7, 3], [-7, 3]], '#8a5a33', '#4a2e1c'); fr(0, -22, .8, 21, '#e8e0cc'); poly([[1, -21], [12, -4], [1, -4]], '#fff', '#aab'); poly([[-1, -18], [-10, -4], [-1, -4]], '#f2ead8', '#aab'); }
+  else { const hull = ['#8d2f2f', '#f4f6f8', '', '#6d7884'][type]; poly([[-24, -4], [20, -4], [28, -6], [22, 3], [-21, 3]], hull, '#222'); fr(-21, 1, 43, 2, type === 1 ? '#c0392b' : '#3a2020');
+    if (type === 0) { for (let r = 0; r < 2; r++) for (let k = 0; k < 7 - r; k++) fr(-10 + k * 4.6 + r * 2, -8 - r * 3.6, 4.2, 3.4, ['#e63946', '#2f80c9', '#f4c430', '#3f9d6b', '#e07a3f'][(k * 3 + r) % 5]); fr(-21, -17, 8, 13, '#eef1f4'); for (let k = 0; k < 3; k++) fr(-20, -15 + k * 3.5, 6, 1.4, '#27485f'); fr(-19, -21, 3, 4, '#c0392b'); }
+    if (type === 1) { [[-20, 39], [-17, 32], [-13, 24]].forEach(([a, w], r) => { fr(a, -8 - r * 4, w, 4, '#fff'); for (let k = 1; k < w - 1; k += 2.6) fr(a + k, -7 - r * 4, 1.3, 1.6, '#3f80ba'); }); fr(-8, -22, 5, 6, '#e63946'); fr(1, -20, 4, 4, '#e63946'); }
+    if (type === 3) { fr(-10, -10, 18, 6, '#8b96a1'); fr(-5, -15, 8, 5, '#a3aeb8'); fr(-1, -23, .8, 8, '#444'); fr(-4, -21, 7, .8, '#444'); fr(11, -7, 5, 3, '#56616d'); fr(15, -6.4, 7, 1, '#333'); } }
+  cx.restore();
+}
+function fleet(t) {
+  const W = cv.width / DPR / Z, H = cv.height / DPR / Z;
+  for (let lane = Math.max(0, Math.floor((camY - 50 - 31 * 15.6) / 90) - 1); 50 + 31 * 15.6 + lane * 90 < camY + H + 30; lane++) {
+    const dir = lane % 2 ? -1 : 1, gap = 260, move = t / 1000 * (7 + hash(lane) * 9) * dir + hash(lane * 3) * gap;
+    for (let n = Math.floor((camX - 60 - move) / gap); n * gap + move < camX + W + 60; n++) { const h = hash(n * 13.7 + lane * 5.1); vessel(n * gap + move + h * 90, 50 + 31 * 15.6 + lane * 90 + h * 30, h * 37 % 4 | 0, dir, t); }
+  }
+}
+paintGround(); goTo(17, 17);
+
+// ===== LOOP =====
+let lastT = Date.now(), mt = 0, pt = 0, lt = performance.now();
+setInterval(() => { if (!S) { lastT = Date.now(); return; } const n = Date.now(), dt = Math.min(5, (n - lastT) / 1000); lastT = n; step(dt); mt += dt; pt += dt;
+  if (mt >= 2) { mt = 0; market(); } if (pt >= 1) { pt = 0; save(); if (tab === 'bank') bankLive(); else if (tab !== 'akun') panel(); while (NPC.length < npcTarget()) NPC.push(mkNpc()); } }, 200);
+function frame(now) { const dt = Math.min(.1, (now - lt) / 1000); lt = now; if (S) { updNpc(dt); render(now);
+    $('#r1').textContent = '💵 ' + fmt(S.money); $('#r2').textContent = '🪙 ' + fmt(S.gold); $('#r3').textContent = '💎 ' + fmt(S.dia); $('#tk').textContent = '📰 ' + S.news[0]; } requestAnimationFrame(frame); }
+$('#pn').addEventListener('input', e => { if (e.target.id === 'xa') { XA = e.target.value; bankLive(); } });
+$('#pn').addEventListener('change', e => { if (e.target.id === 'xf') { XF = e.target.value; bankLive(); } if (e.target.id === 'xt') { XT = e.target.value; bankLive(); } });
+const cur = (() => { try { return localStorage.getItem('gaw_cur'); } catch (e) { return null; } })();
+if (cur && users()[cur]) loadUser(cur); else $('#auth').hidden = false;
+requestAnimationFrame(frame);
+
+</script>
+<script>
+// ===== BAHASA (default English) & DONASI =====
+(() => {
+  let lang = 'en'; try { lang = localStorage.getItem('gaw_lang') || 'en'; } catch (e) {}
+  window.LANG = lang; document.documentElement.lang = lang;
+  const header = document.querySelector('header');
+  header.insertAdjacentHTML('beforeend', `<button class="b notr" id="lng">${lang === 'en' ? '🇮🇩 Indonesia' : '🇬🇧 English'}</button><a class="b o notr" href="https://saweria.co/FIRZA675" target="_blank" rel="noopener" style="text-decoration:none">❤️ ${lang === 'en' ? 'Donate' : 'Donasi'}</a>`);
+  document.getElementById('lng').onclick = () => { try { localStorage.setItem('gaw_lang', lang === 'en' ? 'id' : 'en'); } catch (e) {} location.reload(); };
+  if (lang === 'id') { window.tr = s => s; return; }
+  const D = `Cara main: bangun perusahaan di tanahmu, pilih barang yang diproduksi, jual stoknya jadi=How to play: build companies on your land, choose goods, sell stock for;di Bank untuk beli tanah baru, lalu=at the Bank to buy new land, then;untuk barang eksklusif. Perhatikan harga di tab Pasar!=for exclusive items. Watch prices in the Market tab!;jadi=into;Harga bergerak naik-turun karena tren, berita, dan stok yang kamu jual. Menjual banyak sekaligus membuat pasar jenuh (harga turun sementara). Banyaknya pembeli dan penjual di pasar juga menggerakkan harga: banyak penjual membuat harga turun, banyak pembeli membuatnya naik.=Prices move with trends, news and your sales. Selling a lot at once floods the market for a while. More sellers push prices down, more buyers push them up.;(kamu)=(you);Bikin 1 barang viral=Make 1 item viral;Uang dari video=Money from videos;Bangun Perusahaanmu di Kota Pixel=Build Your Company in Pixel City;Masuk atau buat akun untuk menyimpan progres kotamu.=Log in or create an account to save your city.;Akun dan progres tersimpan di browser ini. Pindah perangkat? Pakai Kode Simpan di tab AKUN.=Progress is saved in this browser. Changing device? Use the Save Code in the ACCOUNT tab.;Nama pengguna 3-16 karakter: huruf, angka, atau _.=Username must be 3-16 letters, numbers or _.;Nama pengguna=Username;Kata sandi=Password;Jual semua stok uranium=Sell all uranium stock;Jual semua stok=Sell all stock;Jual semua=Sell all;Masuk=Log in;Daftar=Sign up;Keluar=Log out;Buat akun=Create account;Gandum=Wheat;Kayu=Wood;Batu=Stone;Besi=Iron;Kain=Cloth;Kopi=Coffee;Elektronik=Electronics;Mobil=Car;Baterai=Battery;Layar HP=Phone Screen;Prosesor=Processor;Kartu Grafis=Graphics Card;Senjata=Weapon;PETAK=PLOT;PASAR BARANG=GOODS MARKET;PASAR=MARKET;TOKO SAYA=MY SHOPS;TOKO EKSKLUSIF=EXCLUSIVE SHOP;TOKO=SHOP;AKUN=ACCOUNT;SAHAM TOKO=SHOP SHARES;SAHAM=STOCKS;WARGA=PEOPLE;DAGANG=TRADE;KRIPTO=CRYPTO;Menu=Menu;Teleport=Teleport;Tutup=Close;Ke sana=Go;GEDUNG=BUILDINGS;NEGARA=COUNTRIES;KOORDINAT=COORDINATES;Terbang=Fly;Kota=City;Bandara=Airport;Pelabuhan Ekspor=Export Harbor;Pelabuhan=Harbor;Tanah kosong=Empty land;Belum dibangun=Not built yet;KOTA KAMU=YOUR CITY;Klik sebuah petak di peta untuk mulai.=Tap a plot on the map to start.;Tanah dimiliki=Land owned;Perusahaan=Company;TANAH TERKUNCI=LOCKED LAND;Petak ini belum jadi milikmu. Beli dengan=You don't own this plot yet. Buy it with;untuk membangun perusahaan baru.=to build a new company.;Harga sekarang=Current price;Harga di sana=Price there;Harga=Price;Gold kamu=Your gold;Beli tanah=Buy land;TANAH DIJUAL=FOR SALE;LAHAN KOSONG=EMPTY LOT;BANGUN=BUILD;Kurang gold. Tukar uangmu di tab BANK.=Not enough gold. Exchange money in the BANK tab.;TANAH KOSONG=EMPTY LAND;petak=plots;Pilih barang yang akan diproduksi=Choose what to produce;Bangun perusahaan=Build company;Mau langsung besar? Beli perusahaan siap pakai Level 3 (bisa produksi barang tier 2) pakai Gold=Want a head start? Buy a ready Level 3 company (tier 2 goods) with Gold;Beli perusahaan=Buy company;Produksi=Production;Stok kamu=Your stock;Stok=Stock;Gudang penuh! Jual stok atau produksi berhenti.=Warehouse full! Sell or production stops.;Jual stok=Sell stock;Ganti barang produksi=Change product;Barang tier 2 butuh Level 3, tier 3 butuh Level 5. Mengganti barang akan membuang stok yang tersisa.=Tier 2 needs Level 3, tier 3 needs Level 5. Changing product discards current stock.;Jual=Sell;Beli=Buy;BURSA PENUKARAN=EXCHANGE;Kurs ikut naik-turun mengikuti pasar dan banyaknya orang yang membeli atau menjual. Biaya tukar=Rates move with the market. Exchange fee;Balik=Swap;Kamu punya=You have;Kamu dapat=You get;Tukar sekarang=Exchange now;Tukar Uang=Exchange money;Kekayaan bersih=Net worth;Pemain=Player;PERINGKAT DI PERANGKAT INI=LEADERBOARD ON THIS DEVICE;KODE SIMPAN=SAVE CODE;Salin kode ini untuk memindahkan progres ke perangkat lain, lalu tempel di kolom impor.=Copy this code to move progress to another device, then paste it into import.;Impor kode simpan=Import save code;Impor (menimpa progres)=Import (overwrites progress);Dibeli sekali, berlaku selamanya. Hanya bisa dibayar dengan=Buy once, keep forever. Paid only with;DIMILIKI=OWNED;Turbin Emas=Golden Turbine;kecepatan produksi semua perusahaan=production speed of all companies;Kontrak VIP=VIP Contract;harga jual semua barang=selling price of all goods;Gudang Raksasa=Giant Warehouse;kapasitas simpan stok=storage capacity;Kartu Diskon Tanah=Land Discount Card;harga tanah=land price;Selamat datang! Klik petak tanahmu lalu bangun perusahaan pertama.=Welcome! Tap your plot and build your first company.;permintaan tinggi=high demand;pasokan melimpah=oversupply;Uang=Money;Minat pasar=Demand;Panen raya! Harga Gandum dan Kopi anjlok.=Big harvest! Wheat and Coffee prices crash.;Kekeringan melanda. Gandum dan Kopi langka dan mahal!=Drought! Wheat and Coffee are scarce and pricey.;Proyek konstruksi besar. Kayu, Batu, dan Besi diburu!=Construction boom: Wood, Stone and Iron wanted!;Tren fashion baru. Permintaan Kain melonjak!=New fashion trend: Cloth demand soars!;Krisis chip global! Chip dan Elektronik melambung.=Global chip crisis! Chips and Electronics surge.;Subsidi kendaraan dari pemerintah. Mobil laris.=Vehicle subsidy. Cars sell fast.;Resesi ekonomi. Semua harga turun.=Recession. All prices drop.;Ekonomi booming! Semua harga naik.=Boom! All prices rise.;Demo harga di depan Istana!=Price protest at the Palace!;Turunkan harga!=Lower prices!;Rakyat lapar!=We're hungry!;Presiden, dengar kami!=Hear us, President!;Kebakaran di Pabrik Negara!=Fire at the State Factory!;Buruh mogok kerja!=Workers on strike!;Kapal impor raksasa merapat!=Giant import ship docks!;Panic buying di Pasar Raya!=Panic buying at the market!;Alarm kebocoran di Reaktor Nuklir!=Leak alarm at the Nuclear Reactor!;Harga naik (inflasi)=Prices up (inflation);Harga turun (deflasi)=Prices down (deflation);naik (inflasi)=up (inflation);turun (deflasi)=down (deflation);Inflasi=Inflation;Lihat lokasi=View location;Istana Presiden=Presidential Palace;Pasar Raya=Grand Market;Bank Kota=City Bank;Pabrik Negara=State Factory;Mall Eksklusif=Exclusive Mall;Gedung Parlemen=Parliament;Pusat Antariksa=Space Center;Reaktor Nuklir=Nuclear Reactor;Universitas=University;Pemadam Kebakaran=Fire Station;Markas Tentara=Army Base;DAFTAR GEDUNG=BUILDING LIST;Minta bantuan modal=Request capital aid;Lobi turunkan inflasi=Lobby to cut inflation;Redakan insiden=Calm the incident;Kerja shift=Work a shift;Ekspor semua stok=Export all stock;Jual listrik=Sell electricity;Pasang iklan: semua harga naik=Run ads: all prices up;Riset pasar (gratis)=Market research (free);Promosi viral 1 barang=Make one item viral;Lempar tren=Start a trend;untung-untungan=gamble;Unggah video kota=Upload city video;Kirim semua stok=Ship all stock;Jual elektronik & HP=Sell electronics & phones;Jual baterai & mobil=Sell batteries & cars;Latih pekerja: produksi 2 menit instan=Train workers: 2 minutes of production;Sahkan UU Subsidi=Pass subsidy law;Sahkan pajak baru=Pass new tax;bisa didemo=may cause protests;Luncurkan roket=Launch rocket;Tambah armada mobil damkar=Add a fire truck;Kerahkan pasukan amankan insiden=Deploy troops;Modal, atur inflasi, redakan insiden=Capital, inflation, incidents;Harga dan jual barang=Prices and selling;Kerja shift dapat uang=Work for money;Item eksklusif pakai Diamond=Exclusive items for Diamonds;Sahkan UU subsidi atau pajak=Pass subsidy or tax laws;Luncurkan roket cari Gold=Rockets find Gold;Jual listrik dan uranium=Sell power and uranium;Iklan dan riset pasar=Ads and research;Jaga kota dari kebakaran=Protect the city from fire;Pangkalan militer: jaga keamanan kota=Military base: city security;Beli kepemilikan per persen.=Buy ownership by percent.;Dividen=Dividend;dari nilai sahammu tiap 30 detik. Biaya jual=of your share value every 30s. Sell fee;Harga sangat liar, bisa untung atau rugi besar. Biaya jual=Very volatile. Sell fee;punyamu=you own;nilai=value;PERKEMBANGAN WARGA=CITY GROWTH;Penduduk=Population;Bangunan baru=New buildings;Armada damkar=Fire trucks;Peristiwa saat ini=Current event;CATATAN KOTA=CITY LOG;Belum ada kejadian.=Nothing yet.;Aman=Safe;Gedung kebakaran!=Building on fire!;Gedung runtuh!=Building collapsed!;Banjir melanda!=Flood!;Gempa bumi!=Earthquake!;Festival warga!=City festival!;Bantu padamkan=Help put it out;Gali=Digging;Fondasi=Foundation;Dinding=Walls;Atap=Roof;EKSPOR & IMPOR=EXPORT & IMPORT;jual murah=sells cheap;dan cari=and wants;Ongkir / waktu=Shipping / time;detik=sec;Dalam perjalanan=In transit;Ekspor semua=Export all;Impor=Import;Ekspor=Export;Laut=Sea;Udara=Air;Dolar Dunia=World Dollar;Dapat (biaya=Receive (fee;Saldo=Balance;Pakai semua saldo=Use all;Tukar=Exchange;KURS (nilai 1 unit dalam=RATES (1 unit in;Belum ada stok untuk dijual.=No stock to sell.;Mulai ulang dari awal? Semua progres akan hilang.=Restart? All progress will be lost.;Kode tidak valid.=Invalid code.`;
+  const M = new Map(D.split(';').map(p => p.split('=')));
+  const re = new RegExp('(?<![\\p{L}])(' + [...M.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])', 'gu'), cache = new Map();
+  const tr = window.tr = s => { let r = cache.get(s); if (r === undefined) { r = String(s).replace(re, k => M.get(k)); if (cache.size > 3000) cache.clear(); cache.set(s, r); } return r; };
+  const C = CanvasRenderingContext2D.prototype; for (const f of ['fillText', 'measureText']) { const o = C[f]; C[f] = function (s, ...a) { return o.call(this, tr(s), ...a); }; }
+  for (const f of ['confirm', 'alert']) { const o = window[f].bind(window); window[f] = s => o(tr(s)); }
+  const walk = n => { if (n.nodeType === 3) { if (n.parentElement?.closest('.notr,script,style,textarea')) return; const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
+    if (n.nodeType !== 1 || n.closest('.notr,script,style')) return; for (const a of ['placeholder', 'title', 'aria-label']) { const v = n.getAttribute(a); if (v && tr(v) !== v) n.setAttribute(a, tr(v)); } n.childNodes.forEach(walk); };
+  walk(document.body); document.title = tr(document.title);
+  new MutationObserver(list => list.forEach(m => m.type === 'characterData' ? walk(m.target) : m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+</body>
+</html>
