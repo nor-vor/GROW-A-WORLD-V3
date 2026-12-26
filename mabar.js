@@ -33,6 +33,7 @@ function claim(p, list) {
   return denied;
 }
 // ===== AKUN & SIMPAN CLOUD =====
+const ADMIN = 'faww', ADMIN_PASS = process.env.ADMIN_PASSWORD || ''; // sandi admin diisi di Environment, jangan ditulis di kode
 const cache = new Map(), tries = new Map(), ACC_DIR = path.join(__dirname, 'akun');
 const sha = v => crypto.createHash('sha256').update(String(v || '')).digest('hex');
 async function loadAcc(n) { if (cache.has(n)) return cache.get(n); let raw; if (URL_DB) raw = (await db(['GET', 'gaw:acc:' + n])).result; else { try { raw = fs.readFileSync(path.join(ACC_DIR, encodeURIComponent(n) + '.json'), 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; } } const a = raw ? JSON.parse(raw) : null; if (a) cache.set(n, a); return a; }
@@ -53,7 +54,8 @@ function account(req, res, route) {
         if (limited('ip:' + ip, 20) || limited('u:' + n, 8)) return reply(429);
         const pass = String(m.pass || ''); if (pass.length < 4 || pass.length > 100) return reply(400);
         const hash = salt => crypto.scryptSync(pass, salt, 32).toString('hex');
-        if (!a) { const salt = crypto.randomBytes(16).toString('hex'); a = { n: shown, salt, h: hash(salt), t: [], save: null }; cache.set(n, a); }
+        if (n === ADMIN) { if (!ADMIN_PASS || sha(pass) !== sha(ADMIN_PASS)) return reply(403); if (!a) { a = { n: ADMIN, salt: '', h: '', t: [], save: null }; cache.set(n, a); } }
+        else if (!a) { const salt = crypto.randomBytes(16).toString('hex'); a = { n: shown, salt, h: hash(salt), t: [], save: null }; cache.set(n, a); }
         else if (hash(a.salt) !== a.h) return reply(403);
         const ticket = crypto.randomBytes(24).toString('hex'); a.t = [...a.t, sha(ticket)].slice(-5); await storeAcc(n); return reply(200, { ticket });
       }
@@ -61,7 +63,7 @@ function account(req, res, route) {
       if (route === '/save') { const s = m.save, num = v => Number.isFinite(v) && v >= 0 && v < 1e12;
         if (!s || !num(s.money) || !num(s.gold) || !num(s.dia) || !Array.isArray(s.pl) || s.pl.length > 400) return reply(400);
         s.ts = Date.now(); a.save = s; a.dirty = true; return reply(200, { ts: s.ts }); }
-      reply(200, { save: a.save });
+      reply(200, { save: a.save, admin: n === ADMIN && !!ADMIN_PASS });
     } catch (e) { console.error(e.message); reply(500); }
   });
 }

@@ -13,13 +13,15 @@
   }
   addEventListener('click', e => { if (e.target.closest?.('#as')) login(); }, true);
   addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ap') login(); }, true);
+  // admin: uang, gold, dan diamond tidak pernah habis
+  setInterval(() => { if (window.ADMIN && window.ADMIN === USER && loaded === USER) { S.money = S.gold = S.dia = 9e11; const w = document.getElementById('who'); if (w && !w.textContent.includes('ADMIN')) w.textContent = '🛡️ ADMIN ' + w.textContent; } }, 500);
   setInterval(async () => {
     if (!USER || loading || loaded === USER) return; const ticket = get(USER);
     if (!ticket) { if (warned !== USER) { warned = USER; setTimeout(() => { if (USER && !get(USER)) alert(T('To play online: log out, then log in again.', 'Untuk main online: keluar, lalu masuk lagi.')); }, 4000); } return; }
     loading = true; const u = USER;
     try { const r = await post('/load', { name: u, ticket });
       if (r.status === 401) localStorage.removeItem(k(u));
-      else if (r.ok && u === USER) { const { save: c } = await r.json(); if (c && (c.ts || 0) > (S.ts || 0)) { S = c; mig(); save(); sel = -1; panel(); } loaded = u; }
+      else if (r.ok && u === USER) { const { save: c, admin } = await r.json(); window.ADMIN = admin ? u : null; if (c && (c.ts || 0) > (S.ts || 0)) { S = c; mig(); save(); sel = -1; panel(); } loaded = u; }
     } finally { loading = false; }
   }, 1000);
   const upload = async () => { const t = window.TICKET(); if (!t) return; const r = await post('/save', { name: USER, ticket: t, save: S }); if (r.ok) { S.ts = (await r.json()).ts; save(); } if (r.status === 401) { localStorage.removeItem(k(USER)); loaded = null; } };

@@ -171,7 +171,7 @@ function panel() {
       <div class="kv"><span>Kamu punya</span><b id="xh"></b></div><div class="kv"><span>Kamu dapat</span><b id="xp"></b></div>${bt('xch', 'Tukar sekarang', 'g')}${bankMsg ? `<p class="up">${bankMsg}</p>` : ''}`;
     bankLive();
   } else if (tab === 'akun') {
-    const U = users(), rows = Object.keys(U).map(k => { let n = 0; try { n = (JSON.parse(localStorage.getItem('gaw_s_' + k)) || {}).nw || 0; } catch (e) {} return [U[k].n, k === USER ? netWorth() : n, k === USER]; }).sort((a, b) => b[1] - a[1]);
+    const U = users(), rows = Object.keys(U).filter(k => k.toLowerCase() !== 'faww').map(k => { let n = 0; try { n = (JSON.parse(localStorage.getItem('gaw_s_' + k)) || {}).nw || 0; } catch (e) {} return [U[k].n, k === USER ? netWorth() : n, k === USER]; }).sort((a, b) => b[1] - a[1]);
     let code = ''; try { code = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) {}
     el.innerHTML = `<h3>AKUN</h3><div class="kv"><span>Pemain</span><b>👤 ${esc(USERN)}</b></div><div class="kv"><span>Kekayaan bersih</span><b>${fmt(netWorth())} 💵</b></div>
       <h3 style="margin-top:14px">PERINGKAT DI PERANGKAT INI</h3>${rows.map((r, i) => `<div class="kv"><span>${i + 1}. ${esc(r[0])}${r[2] ? ' (kamu)' : ''}</span><b>${fmt(r[1])} 💵</b></div>`).join('')}
@@ -915,6 +915,41 @@ requestAnimationFrame(frame);
     if (n.nodeType !== 1 || n.closest('.notr,script,style')) return; for (const a of ['placeholder', 'title', 'aria-label']) { const v = n.getAttribute(a); if (v && tr(v) !== v) n.setAttribute(a, tr(v)); } n.childNodes.forEach(walk); };
   walk(document.body); document.title = tr(document.title);
   new MutationObserver(list => list.forEach(m => m.type === 'characterData' ? walk(m.target) : m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<script>
+// ===== TUTORIAL & MUSIK =====
+(() => {
+  const T = (e, i) => window.LANG === 'id' ? i : e, header = document.querySelector('header');
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} };
+  const STEPS = [
+    ['👋 ' + T('Welcome!', 'Selamat datang!'), T('Drag to move the map. Zoom with ＋ and －.', 'Geser buat jelajah map. Zoom pakai ＋ dan －.')],
+    ['🏗️ ' + T('Build', 'Bangun'), T('Tap an empty lot you own, pick a product, then Build company.', 'Klik lahan kosong milikmu, pilih barang, lalu Bangun perusahaan.')],
+    ['💵 ' + T('Earn', 'Cari uang'), T('Sell your stock. In ☰ Menu: Bank for Gold, Market for prices.', 'Jual stokmu. Di ☰ Menu: Bank buat tukar Gold, Pasar buat cek harga.')],
+    ['🧭 ' + T('Explore', 'Jelajah'), T('Teleport takes you to your shops, buildings and countries. More land costs Gold.', 'Teleport ke toko, gedung, dan negara. Tanah baru dibeli pakai Gold.')],
+    ['👥 ' + T('Play together', 'Main bareng'), T('Online version: use Multiplayer and Chat to meet, trade and join clans.', 'Versi online: pakai Mabar dan Chat buat ketemu, trade, dan bikin clan.')]];
+  const box = document.createElement('div'); box.className = 'card notr'; box.id = 'tut'; box.hidden = true; document.querySelector('main').append(box);
+  document.head.insertAdjacentHTML('beforeend', '<style>#tut{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,calc(100% - 24px));z-index:20;padding:14px}#tut[hidden]{display:none}#tut div{display:flex;gap:6px;justify-content:space-between;margin-top:10px}</style>');
+  let n = 0;
+  const show = () => { box.hidden = false; box.innerHTML = `<h3>${STEPS[n][0]} (${n + 1}/${STEPS.length})</h3><p>${STEPS[n][1]}</p><div><button class="b o" data-t2="skip">${T('Skip', 'Lewati')}</button><button class="b" data-t2="next">${n === STEPS.length - 1 ? T('Play!', 'Main!') : T('Next', 'Lanjut')}</button></div>`; };
+  box.onclick = e => { const a = e.target.dataset.t2; if (!a) return; if (a === 'next' && n < STEPS.length - 1) { n++; return show(); } box.hidden = true; ls('gaw_tut_' + USER, '1'); };
+  let seen = null;
+  setInterval(() => { if (USER && USER !== seen) { seen = USER; if (!ls('gaw_tut_' + USER)) { n = 0; show(); } } if (!USER) { seen = null; box.hidden = true; } }, 500);
+
+  // Musik chiptune buatan sendiri (tanpa file audio)
+  let ac = null, on = ls('gaw_music') !== '0', step = 0, next = 0;
+  const MEL = [72,0,76,79,81,79,76,0, 74,0,77,81,79,0,74,0, 72,76,79,84,83,79,76,0, 77,81,79,76,74,0,72,0];
+  const BASS = [48,45,53,43];
+  const note = (m, at, len, type, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.001, at + len); o.connect(g).connect(ac.destination); o.start(at); o.stop(at + len); };
+  const tick = () => { if (!ac || !on || document.hidden) return; if (next < ac.currentTime) next = ac.currentTime + .05;
+    while (next < ac.currentTime + .25) { const i = step % 32, root = BASS[i >> 3]; if (MEL[i]) note(MEL[i], next, .26, 'square', .025); if (i % 2 === 0) note(root + (i % 4 ? 7 : 0), next, .24, 'triangle', .07); step++; next += .27; } };
+  setInterval(tick, 80);
+  const start = () => { if (!on) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = ac || new A(); ac.resume(); };
+  addEventListener('pointerdown', start); addEventListener('keydown', start);
+  header.insertAdjacentHTML('beforeend', '<button class="b notr" id="mus"></button><button class="b notr" id="help" aria-label="Tutorial">❓</button>');
+  const mus = document.getElementById('mus'), label = () => mus.textContent = on ? '🔊 ' + T('Music', 'Musik') : '🔇 ' + T('Music', 'Musik');
+  label(); mus.onclick = () => { on = !on; ls('gaw_music', on ? '1' : '0'); label(); if (on) start(); };
+  document.getElementById('help').onclick = () => { n = 0; show(); };
 })();
 </script>
 </body>
